@@ -11,6 +11,16 @@ import { DayNightWindowArtwork } from './Illustrations';
 import { DayNightGlassSwitch } from './DayNightGlassSwitch';
 import type { SessionProgress } from '../lib/storage';
 import { getAdhkarByPeriod } from '../data/adhkar';
+import { getSwatchForCard } from '../design/tokens';
+
+function getHexLuminance(hex: string): number {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return 0.5;
+  const r = parseInt(clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.slice(4, 6), 16) / 255;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
 
 export type AppRoute =
   | 'home'
@@ -50,10 +60,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
   // Light mode = Morning Adhkar ONLY; Dark/Night mode = Evening Adhkar ONLY
   const activePeriod: 'morning' | 'evening' = isDark ? 'evening' : 'morning';
   const activeSession = isDark ? eveningSession : morningSession;
-  const totalCount = getAdhkarByPeriod(activePeriod).length;
+  const periodItems = React.useMemo(() => getAdhkarByPeriod(activePeriod), [activePeriod]);
+  const totalCount = periodItems.length;
   const completedCount = activeSession?.completedIds.length || 0;
   const isDone = Boolean(activeSession?.isCompleted);
   const progressRatio = Math.min(1, completedCount / Math.max(1, totalCount));
+
+  const cardsGradient = React.useMemo(() => {
+    const stops = periodItems
+      .map((_, idx) => getSwatchForCard(idx, activePeriod).hex)
+      .filter((hex) => getHexLuminance(hex) <= 0.85);
+    return `linear-gradient(to left, ${stops.join(', ')})`;
+  }, [activePeriod, periodItems]);
 
   const formattedArabicDate = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
     weekday: 'long',
@@ -145,17 +163,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   : 'اختم ليلتك بسكينة وطمأنينة؛ اسحب البطاقات بلمسة يدك الواحدة تلو الأخرى.'}
               </p>
 
-              {/* Progress Track using Attached Palette Colors */}
+              {/* Progress Track using the exact Adhkar Cards Pastel Colors */}
               <div className="space-y-2 pt-1">
                 <div className="h-2 rounded-full overflow-hidden bg-black/[0.07] dark:bg-white/[0.1] flex">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{
                       width: `${Math.round(progressRatio * 100)}%`,
-                      background:
-                        activePeriod === 'morning'
-                          ? 'linear-gradient(90deg, #FFC900, #FF6632, #FF5099)'
-                          : 'linear-gradient(90deg, #54ADD4, #4D6FF4, #C49EE8)',
+                      backgroundImage: cardsGradient,
+                      backgroundSize: `${progressRatio > 0 ? Math.round(100 / progressRatio) : 100}% 100%`,
+                      backgroundPosition: 'right center',
                     }}
                   />
                 </div>
