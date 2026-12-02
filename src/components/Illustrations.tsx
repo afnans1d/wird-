@@ -6,8 +6,8 @@ export const WIRD_ASSETS = {
   logoLight: '/assets/aistudio/Bold_WIRD_and_____Logo_f0f44247.webp',
   logoDark: '/assets/aistudio/WIRD_Bubble_Lettering_Logo_11a87a7e.webp',
   splashIcon: '/assets/aistudio/WIRD______Pastel_Logo_4d410fb2.webp',
-  morningWindow: '/assets/aistudio/__________________________7b238392.png',
-  eveningWindow: '/assets/aistudio/_________________________________80204d67.png',
+  morningWindow: '/assets/aistudio/morning_watercolor_fast.webp',
+  eveningWindow: '/assets/aistudio/evening_watercolor_fast.webp',
 };
 
 export const WirdLogoMark: React.FC<{ className?: string }> = ({ className = 'h-12 w-auto' }) => (
@@ -76,6 +76,10 @@ export const MorningIllustration: React.FC<{ className?: string }> = ({ classNam
   <img
     src={WIRD_ASSETS.morningWindow}
     alt="نافذة الصباح"
+    width={800}
+    height={740}
+    loading="eager"
+    decoding="sync"
     referrerPolicy="no-referrer"
     className={`w-full h-auto max-h-64 md:max-h-72 object-contain mx-auto select-none rounded-[22px] ${className}`}
   />
@@ -85,10 +89,58 @@ export const EveningIllustration: React.FC<{ className?: string }> = ({ classNam
   <img
     src={WIRD_ASSETS.eveningWindow}
     alt="نافذة المساء"
+    width={800}
+    height={740}
+    loading="eager"
+    decoding="sync"
     referrerPolicy="no-referrer"
     className={`w-full h-auto max-h-64 md:max-h-72 object-contain mx-auto select-none rounded-[22px] ${className}`}
   />
 );
+
+export const DayNightWindowArtwork: React.FC<{
+  activePeriod: 'morning' | 'evening';
+  reducedMotion?: boolean;
+}> = ({ activePeriod, reducedMotion = false }) => {
+  const isMorning = activePeriod === 'morning';
+
+  return (
+    <div className="relative w-full aspect-[40/37] max-h-64 md:max-h-72 mx-auto overflow-hidden rounded-[22px]">
+      <img
+        src={WIRD_ASSETS.morningWindow}
+        alt="نافذة الصباح"
+        width={800}
+        height={740}
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
+        referrerPolicy="no-referrer"
+        aria-hidden={!isMorning}
+        className={`absolute inset-0 w-full h-full object-contain select-none ${
+          reducedMotion
+            ? ''
+            : 'transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]'
+        } ${isMorning ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.97] pointer-events-none'}`}
+      />
+      <img
+        src={WIRD_ASSETS.eveningWindow}
+        alt="نافذة المساء"
+        width={800}
+        height={740}
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
+        referrerPolicy="no-referrer"
+        aria-hidden={isMorning}
+        className={`absolute inset-0 w-full h-full object-contain select-none ${
+          reducedMotion
+            ? ''
+            : 'transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]'
+        } ${!isMorning ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.97] pointer-events-none'}`}
+      />
+    </div>
+  );
+};
 
 const PAPER_SHAPES = [
   { w: 10, h: 18, radius: '2px' },

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Check, RotateCcw, SlidersHorizontal, Plus, Minus } from 'lucide-react';
 import type { PastelSwatch } from '../design/tokens';
@@ -8,6 +8,7 @@ interface RepetitionCounterProps {
   target: number;
   swatch: PastelSwatch;
   isDark: boolean;
+  hapticsEnabled?: boolean;
   reducedMotion: boolean;
   onIncrement: () => void;
   onUndo: () => void;
@@ -27,11 +28,87 @@ function getContrastOnColor(hex: string): string {
   return getRelativeLuminance(hex) > 0.55 ? '#000000' : '#FFFFFF';
 }
 
+interface CounterTapSurfaceProps {
+  useIosSwitch: boolean;
+  disabled: boolean;
+  reducedMotion: boolean;
+  ariaLabel: string;
+  className: string;
+  style?: React.CSSProperties;
+  onActivate: () => void;
+  children: React.ReactNode;
+}
+
+const CounterTapSurface: React.FC<CounterTapSurfaceProps> = ({
+  useIosSwitch,
+  disabled,
+  reducedMotion,
+  ariaLabel,
+  className,
+  style,
+  onActivate,
+  children,
+}) => {
+  const switchId = useId();
+  const switchInputRef = useRef<HTMLInputElement | null>(null);
+
+  if (useIosSwitch && !disabled) {
+    return (
+      <label
+        htmlFor={switchId}
+        role="button"
+        tabIndex={0}
+        aria-label={ariaLabel}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            switchInputRef.current?.click();
+          }
+        }}
+        className={`relative select-none ${className} ${
+          reducedMotion ? '' : 'active:scale-[0.96] transition-transform duration-100'
+        }`}
+        style={style}
+      >
+        {children}
+        <input
+          ref={(el) => {
+            switchInputRef.current = el;
+            if (el) {
+              el.setAttribute('switch', '');
+            }
+          }}
+          id={switchId}
+          type="checkbox"
+          tabIndex={-1}
+          aria-hidden="true"
+          onChange={() => onActivate()}
+          className="appearance-auto absolute inset-0 w-full h-full opacity-[0.001] z-10 cursor-pointer m-0"
+        />
+      </label>
+    );
+  }
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onActivate}
+      disabled={disabled}
+      whileTap={reducedMotion || disabled ? undefined : { scale: 0.96 }}
+      aria-label={ariaLabel}
+      className={className}
+      style={style}
+    >
+      {children}
+    </motion.button>
+  );
+};
+
 export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
   current,
   target,
   swatch,
-  isDark,
+  hapticsEnabled = true,
   reducedMotion,
   onIncrement,
   onUndo,
@@ -39,6 +116,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
 }) => {
   const [showManual, setShowManual] = useState(false);
   const isCompleted = current >= target;
+  const isFinalTap = hapticsEnabled && !isCompleted && current === target - 1;
   const accent = swatch.accentLight;
   const contrastOnAccent = getContrastOnColor(accent);
   const cardInk = swatch.inkLight;
@@ -60,12 +138,12 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
     // Pattern 1: Single repetition — one clean Apple-grade completion indicator
     if (target === 1) {
       return (
-        <motion.button
-          type="button"
-          onClick={onIncrement}
+        <CounterTapSurface
+          useIosSwitch={isFinalTap}
           disabled={isCompleted}
-          whileTap={reducedMotion || isCompleted ? undefined : { scale: 0.96 }}
-          aria-label={isCompleted ? 'تم إتمام الذكر' : 'اضغط لإتمام الذكر مرة واحدة'}
+          reducedMotion={reducedMotion}
+          onActivate={onIncrement}
+          ariaLabel={isCompleted ? 'تم إتمام الذكر' : 'اضغط لإتمام الذكر مرة واحدة'}
           className="w-full max-w-xs mx-auto min-h-[64px] px-6 py-4 rounded-2xl flex items-center justify-center gap-3 font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:cursor-default"
           style={{
             backgroundColor: isCompleted ? accent : pillSurface,
@@ -85,18 +163,19 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           <span className="text-base font-semibold">
             {isCompleted ? 'تم الذكر بحمد الله' : 'اضغط عند القراءة (مرة واحدة)'}
           </span>
-        </motion.button>
+        </CounterTapSurface>
       );
     }
 
     // Pattern 2: Three or four repetitions — individual circles filling with each tap
     if (target === 3 || target === 4) {
       return (
-        <button
-          type="button"
-          onClick={onIncrement}
+        <CounterTapSurface
+          useIosSwitch={isFinalTap}
           disabled={isCompleted}
-          aria-label={`التكرار ${current} من ${target}`}
+          reducedMotion={reducedMotion}
+          onActivate={onIncrement}
+          ariaLabel={`التكرار ${current} من ${target}`}
           className="w-full max-w-xs mx-auto py-4 px-5 rounded-3xl flex flex-col items-center gap-3 transition-all cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{
             backgroundColor: pillSurface,
@@ -140,7 +219,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
                 : 'اكتملت الثلاث مرات'
               : `المتبقي ${target - current} من ${target} — المس للعدّ`}
           </span>
-        </button>
+        </CounterTapSurface>
       );
     }
 
@@ -170,12 +249,12 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
       };
 
       return (
-        <motion.button
-          type="button"
-          onClick={onIncrement}
+        <CounterTapSurface
+          useIosSwitch={isFinalTap}
           disabled={isCompleted}
-          whileTap={reducedMotion || isCompleted ? undefined : { scale: 0.96 }}
-          aria-label={`التكرار ${current} من 7`}
+          reducedMotion={reducedMotion}
+          onActivate={onIncrement}
+          ariaLabel={`التكرار ${current} من 7`}
           className="relative mx-auto flex items-center justify-center w-[156px] h-[156px] rounded-full cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{ color: cardInk }}
         >
@@ -222,7 +301,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
               </>
             )}
           </div>
-        </motion.button>
+        </CounterTapSurface>
       );
     }
 
@@ -235,12 +314,12 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
     const dashOffset = circumference * (1 - progress);
 
     return (
-      <motion.button
-        type="button"
-        onClick={onIncrement}
+      <CounterTapSurface
+        useIosSwitch={isFinalTap}
         disabled={isCompleted}
-        whileTap={reducedMotion || isCompleted ? undefined : { scale: 0.96 }}
-        aria-label={`العداد ${current} من ${target}`}
+        reducedMotion={reducedMotion}
+        onActivate={onIncrement}
+        ariaLabel={`العداد ${current} من ${target}`}
         className="relative mx-auto flex items-center justify-center w-[168px] h-[168px] rounded-full cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
         style={{ color: cardInk }}
       >
@@ -296,7 +375,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
             </>
           )}
         </div>
-      </motion.button>
+      </CounterTapSurface>
     );
   };
 

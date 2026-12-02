@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import {
   Heart,
   BookOpen,
@@ -7,10 +6,9 @@ import {
   Download,
   CheckCircle2,
   ChevronLeft,
-  Sun,
-  Moon,
 } from 'lucide-react';
-import { MorningIllustration, EveningIllustration } from './Illustrations';
+import { DayNightWindowArtwork } from './Illustrations';
+import { DayNightGlassSwitch } from './DayNightGlassSwitch';
 import type { SessionProgress } from '../lib/storage';
 import { getAdhkarByPeriod } from '../data/adhkar';
 
@@ -112,48 +110,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
-        {/* Apple Segmented Control: Morning (Light/White) vs Evening (Night/Black) */}
-        <div
-          role="group"
-          aria-label="تبديل وضع الصباح والمساء"
-          className="inline-flex items-center p-1 rounded-2xl bg-[#F5F5F7] dark:bg-[#1C1C1E] border border-black/[0.06] dark:border-white/[0.1] self-start sm:self-auto"
-        >
-          <button
-            type="button"
-            onClick={() => onSwitchPeriodMode('morning')}
-            className={`min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activePeriod === 'morning'
-                ? 'bg-white text-black shadow-sm'
-                : 'text-[#6E6E73] dark:text-[#98989D] hover:text-white'
-            }`}
-          >
-            <Sun className="w-3.5 h-3.5" style={{ color: activePeriod === 'morning' ? '#FFAF22' : undefined }} />
-            <span>الصباح</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onSwitchPeriodMode('evening')}
-            className={`min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-              activePeriod === 'evening'
-                ? 'bg-[#2C2C2E] text-white shadow-sm'
-                : 'text-[#6E6E73] hover:text-black'
-            }`}
-          >
-            <Moon className="w-3.5 h-3.5" style={{ color: activePeriod === 'evening' ? '#C49EE8' : undefined }} />
-            <span>المساء</span>
-          </button>
+        {/* Animated Liquid-Glass Day/Night Switch: Morning (Sun/Sky) vs Evening (Moon/Stars) */}
+        <div className="self-start sm:self-auto flex items-center">
+          <DayNightGlassSwitch
+            isDark={isDark}
+            reducedMotion={reducedMotion}
+            onToggle={onSwitchPeriodMode}
+          />
         </div>
       </section>
 
       {/* Single Focused Hero Card for Active Mode ONLY (Morning in Light, Evening in Dark) */}
-      <motion.section
-        key={activePeriod}
-        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        className="space-y-3"
-      >
+      <section className="space-y-3">
         <button
           type="button"
           onClick={() => onNavigate(activePeriod)}
@@ -162,7 +130,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div className="md:col-span-6 space-y-4">
               <div className="text-xs font-medium text-[#6E6E73] dark:text-[#98989D] flex items-center gap-2">
-                <span>{activePeriod === 'morning' ? 'الوضع الصباحي' : 'المساء'}</span>
+                <span>{activePeriod === 'morning' ? 'الوضع الصباحي' : 'الوضع الليلي'}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-numeric">{totalCount} ذكراً من حصن المسلم</span>
               </div>
@@ -210,10 +178,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </div>
 
-            {/* Attached Open Window Illustration */}
+            {/* Attached Open Window Illustration (both mounted & pre-decoded for instant toggle) */}
             <div className="md:col-span-6 flex items-center justify-center">
               <div className="w-full rounded-3xl p-3 bg-white dark:bg-[#141416] border border-black/[0.05] dark:border-white/[0.08]">
-                {activePeriod === 'morning' ? <MorningIllustration /> : <EveningIllustration />}
+                <DayNightWindowArtwork activePeriod={activePeriod} reducedMotion={reducedMotion} />
               </div>
             </div>
           </div>
@@ -229,7 +197,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span>عرض تهنئة إتمام الورد</span>
           </button>
         )}
-      </motion.section>
+      </section>
 
       {/* Apple Inset Grouped List Navigation */}
       <section className="rounded-[28px] overflow-hidden bg-[#F5F5F7] dark:bg-[#1C1C1E] border border-black/[0.07] dark:border-white/[0.1] divide-y divide-black/[0.07] dark:divide-white/[0.08]">

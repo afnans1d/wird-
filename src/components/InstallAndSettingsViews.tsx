@@ -18,6 +18,7 @@ import { PALETTE_SWATCHES } from '../design/tokens';
 import type { FontSizeScale, UserPreferencesState } from '../lib/storage';
 import { usePWAInstall, useOnlineStatus } from '../hooks/usePWAInstall';
 import { WirdLogoMark } from './Illustrations';
+import { DayNightGlassSwitch } from './DayNightGlassSwitch';
 
 interface AppleSwitchProps {
   checked: boolean;
@@ -244,33 +245,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-white dark:bg-black border border-black/[0.06] dark:border-white/[0.1] w-full sm:w-auto shrink-0">
-            {(
-              [
-                { id: 'light', label: 'الصباح', icon: Sun },
-                { id: 'dark', label: 'الليلي', icon: Moon },
-              ] as const
-            ).map((opt) => {
-              const Icon = opt.icon;
-              const active =
-                prefs.theme === opt.id ||
-                (prefs.theme === 'system' && opt.id === (isDark ? 'dark' : 'light'));
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onUpdatePrefs({ theme: opt.id })}
-                  className={`min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-black text-white dark:bg-white dark:text-black'
-                      : 'text-[#6E6E73] dark:text-[#98989D]'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{opt.label}</span>
-                </button>
-              );
-            })}
+          <div className="shrink-0 self-end sm:self-auto">
+            <DayNightGlassSwitch
+              isDark={isDark}
+              reducedMotion={prefs.reducedMotion}
+              size="sm"
+              onToggle={(period) => onUpdatePrefs({ theme: period === 'evening' ? 'dark' : 'light' })}
+            />
           </div>
         </div>
 

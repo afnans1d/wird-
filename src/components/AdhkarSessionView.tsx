@@ -277,7 +277,9 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
           nextCompleted = [...nextCompleted, activeItem.id];
         }
         nextSkipped = nextSkipped.filter((id) => id !== activeItem.id);
-        triggerHaptic([16, 40, 22]);
+        if (activeCount < activeItem.targetCount) {
+          triggerHaptic([65, 45, 110]);
+        }
       } else {
         nextCompleted = nextCompleted.filter((id) => id !== activeItem.id);
       }
@@ -305,6 +307,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
       }
     },
     [
+      activeCount,
       activeItem.id,
       activeItem.targetCount,
       completedIds,
@@ -321,8 +324,11 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
 
   const handleIncrement = useCallback(() => {
     if (activeCount >= activeItem.targetCount) return;
-    triggerHaptic(12);
-    handleSetCount(activeCount + 1);
+    const nextCount = activeCount + 1;
+    if (nextCount < activeItem.targetCount) {
+      triggerHaptic(12);
+    }
+    handleSetCount(nextCount);
   }, [activeCount, activeItem.targetCount, handleSetCount, triggerHaptic]);
 
   const handleUndo = useCallback(() => {
@@ -688,10 +694,12 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
         {/* Interactive Repetition Counter */}
         <div data-no-swipe="true" className="pt-1">
           <RepetitionCounter
+            key={activeItem.id}
             current={activeCount}
             target={activeItem.targetCount}
             swatch={swatch}
             isDark={isDark}
+            hapticsEnabled={hapticsEnabled}
             reducedMotion={reducedMotion}
             onIncrement={handleIncrement}
             onUndo={handleUndo}
