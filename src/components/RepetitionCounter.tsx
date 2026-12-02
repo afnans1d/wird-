@@ -144,7 +144,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           reducedMotion={reducedMotion}
           onActivate={onIncrement}
           ariaLabel={isCompleted ? 'تم إتمام الذكر' : 'اضغط لإتمام الذكر مرة واحدة'}
-          className="w-full max-w-xs mx-auto min-h-[64px] px-6 py-4 rounded-2xl flex items-center justify-center gap-3 font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:cursor-default"
+          className="w-full max-w-xs mx-auto min-h-[64px] px-6 py-4 rounded-full flex items-center justify-center gap-3 font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:cursor-default"
           style={{
             backgroundColor: isCompleted ? accent : pillSurface,
             color: isCompleted ? contrastOnAccent : cardInk,
@@ -176,14 +176,14 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           reducedMotion={reducedMotion}
           onActivate={onIncrement}
           ariaLabel={`التكرار ${current} من ${target}`}
-          className="w-full max-w-xs mx-auto py-4 px-5 rounded-3xl flex flex-col items-center gap-3 transition-all cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="w-full max-w-xs mx-auto py-4 px-7 rounded-full flex flex-col items-center gap-3 transition-all cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{
             backgroundColor: pillSurface,
             color: cardInk,
             border: `1.5px solid ${swatch.borderLight}`,
           }}
         >
-          <div className="flex items-center justify-center gap-3.5">
+          <div className="flex items-center justify-center gap-3">
             {Array.from({ length: target }).map((_, idx) => {
               const filled = idx < current;
               return (
