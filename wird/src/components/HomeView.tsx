@@ -141,7 +141,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             }`}
           >
             <Moon className="w-3.5 h-3.5" style={{ color: activePeriod === 'evening' ? '#C49EE8' : undefined }} />
-            <span>الوضع الليلي</span>
+            <span>المساء</span>
           </button>
         </div>
       </section>
@@ -162,7 +162,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div className="md:col-span-6 space-y-4">
               <div className="text-xs font-medium text-[#6E6E73] dark:text-[#98989D] flex items-center gap-2">
-                <span>{activePeriod === 'morning' ? 'الوضع الصباحي' : 'الوضع الليلي'}</span>
+                <span>{activePeriod === 'morning' ? 'الوضع الصباحي' : 'المساء'}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-numeric">{totalCount} ذكراً من حصن المسلم</span>
               </div>
