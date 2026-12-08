@@ -105,7 +105,7 @@ export const DayNightWindowArtwork: React.FC<{
   const isMorning = activePeriod === 'morning';
 
   return (
-    <div className="relative w-full aspect-[40/37] max-h-[150px] sm:max-h-56 md:max-h-72 mx-auto overflow-hidden rounded-[14px] sm:rounded-[22px]">
+    <div className="relative w-full aspect-[40/37] max-h-[290px] sm:max-h-[300px] md:max-h-80 mx-auto overflow-hidden rounded-[18px] sm:rounded-[22px]">
       <img
         src={WIRD_ASSETS.morningWindow}
         alt="نافذة الصباح"

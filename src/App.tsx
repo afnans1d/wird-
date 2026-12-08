@@ -400,7 +400,7 @@ export default function App() {
       <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white transition-colors duration-200">
         {/* Crisp Apple Glassmorphic Top Navigation Bar */}
         <header className="sticky top-0 z-30 border-b border-black/[0.08] dark:border-white/[0.1] backdrop-blur-xl bg-white/85 dark:bg-black/85 pt-safe">
-          <div className="max-w-5xl mx-auto px-3.5 sm:px-6 md:px-8 h-13 sm:h-16 md:h-[72px] flex items-center justify-between gap-4 sm:gap-6">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 h-14 sm:h-16 md:h-[72px] flex items-center justify-between gap-4 sm:gap-6">
             {/* Zone 1: User's Official WIRD Logo */}
             <button
               type="button"
@@ -408,7 +408,7 @@ export default function App() {
               aria-label="العودة إلى الرئيسية — وِرد"
               className="flex items-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 rounded-xl py-1"
             >
-              <WirdLogoMark className="h-9 sm:h-11 md:h-12 w-auto" />
+              <WirdLogoMark className="h-10 sm:h-11 md:h-12 w-auto" />
             </button>
 
             {/* Zone 2: Desktop Single-Line Links */}
@@ -450,7 +450,7 @@ export default function App() {
                 type="button"
                 onClick={() => handleNavigate('settings')}
                 aria-label="الإعدادات"
-                className="min-h-[34px] sm:min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-full sm:rounded-xl text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-black text-white dark:bg-white dark:text-black whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-full sm:rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-black text-white dark:bg-white dark:text-black whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Settings className="w-3.5 h-3.5" />
                 <span>الإعدادات</span>
@@ -460,7 +460,7 @@ export default function App() {
         </header>
 
         {/* Main Apple Black & White Viewport */}
-        <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 md:px-8 pt-3 sm:pt-6 pb-20 sm:pb-24 md:pb-12">
+        <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 pt-4 sm:pt-6 pb-24 md:pb-12">
           {route === 'home' && (
             <HomeView
               isDark={isDark}

@@ -171,7 +171,7 @@
 
 .font-quran-uthmani {
   font-family: var(--font-quran-uthmani);
-  line-height: 2.0;
+  line-height: 2.25;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
 }
 
