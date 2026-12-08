@@ -153,13 +153,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 {activePeriod === 'morning' ? 'أذكار الصباح' : 'أذكار المساء'}
               </h2>
 
-              <p
-                className="text-[14px] sm:text-[15px] text-[#3A3A3C] dark:text-[#AEAEB2] leading-[1.75]"
-                style={{ textWrap: 'balance' }}
-              >
+              <p className="w-full text-right text-wrap text-[14px] sm:text-[15px] text-[#3A3A3C] dark:text-[#AEAEB2] leading-[1.75]">
                 {activePeriod === 'morning'
-                  ? 'بذكر الله يطمئنّ الصباح؛ حصنٌ يقيك، وبركةٌ ترافق خطاك، ونورٌ يبدأ به يومك.'
-                  : 'حين يُختم المساء بالذكر؛ يستريح القلب من عناء اليوم، ويبيت في كنف الله وحفظه.'}
+                  ? 'بذكر الله يطمئنّ الصباح حصنٌ يقيك وبركةٌ ترافق خطاك ونورٌ يبدأ به يومك'
+                  : 'حين يُختم المساء بالذكر يستريح القلب من عناء اليوم ويبيت في كنف الله وحفظه'}
               </p>
 
               {/* Progress Track using the exact Adhkar Cards Pastel Colors */}
