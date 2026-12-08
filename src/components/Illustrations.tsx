@@ -5,7 +5,7 @@ import { PALETTE_SWATCHES } from '../design/tokens';
 export const WIRD_ASSETS = {
   logoLight: '/assets/aistudio/Bold_WIRD_and_____Logo_f0f44247.webp',
   logoDark: '/assets/aistudio/WIRD_Bubble_Lettering_Logo_11a87a7e.webp',
-  splashIcon: '/assets/aistudio/WIRD______Pastel_Logo_4d410fb2.webp',
+  splashIcon: '/pwa-512x512.png',
   morningWindow: '/assets/aistudio/morning_watercolor_fast.webp',
   eveningWindow: '/assets/aistudio/evening_watercolor_fast.webp',
 };
@@ -60,7 +60,7 @@ export const WirdLoadingSplash: React.FC<{ visible: boolean; fading: boolean }> 
       className={`fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-300 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
-      style={{ backgroundColor: '#FAB2D3' }}
+      style={{ backgroundColor: '#FBBDCF' }}
     >
       <img
         src={WIRD_ASSETS.splashIcon}
@@ -105,7 +105,7 @@ export const DayNightWindowArtwork: React.FC<{
   const isMorning = activePeriod === 'morning';
 
   return (
-    <div className="relative w-full aspect-[40/37] max-h-64 md:max-h-72 mx-auto overflow-hidden rounded-[22px]">
+    <div className="relative w-full aspect-[40/37] max-h-[150px] sm:max-h-56 md:max-h-72 mx-auto overflow-hidden rounded-[14px] sm:rounded-[22px]">
       <img
         src={WIRD_ASSETS.morningWindow}
         alt="نافذة الصباح"

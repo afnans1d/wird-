@@ -171,8 +171,14 @@
 
 .font-quran-uthmani {
   font-family: var(--font-quran-uthmani);
-  line-height: 2.35;
+  line-height: 2.0;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+@media (min-width: 640px) {
+  .font-quran-uthmani {
+    line-height: 2.35;
+  }
 }
 
 .font-numeric {
@@ -191,14 +197,28 @@
 /* Apple-grade subtle elevation for cards */
 .shadow-card-apple {
   box-shadow:
-    0 20px 44px -16px rgba(0, 0, 0, 0.14),
-    0 4px 12px -2px rgba(0, 0, 0, 0.05);
+    0 12px 28px -12px rgba(0, 0, 0, 0.12),
+    0 2px 8px -2px rgba(0, 0, 0, 0.05);
 }
 
 .dark .shadow-card-apple {
   box-shadow:
-    0 24px 48px -14px rgba(0, 0, 0, 0.72),
-    0 4px 12px -2px rgba(0, 0, 0, 0.45);
+    0 14px 30px -12px rgba(0, 0, 0, 0.65),
+    0 2px 8px -2px rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 640px) {
+  .shadow-card-apple {
+    box-shadow:
+      0 20px 44px -16px rgba(0, 0, 0, 0.14),
+      0 4px 12px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .shadow-card-apple {
+    box-shadow:
+      0 24px 48px -14px rgba(0, 0, 0, 0.72),
+      0 4px 12px -2px rgba(0, 0, 0, 0.45);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

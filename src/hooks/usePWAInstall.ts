@@ -82,15 +82,58 @@ export function useOnlineStatus() {
   return isOnline;
 }
 
-const OFFLINE_ASSETS = [
-  '/',
-  '/manifest.webmanifest',
+const OFFLINE_IMAGE_ASSETS = [
+  '/icon.svg',
+  '/logo.png',
   '/wird-logo-cropped.png',
   '/pwa-192x192.png',
+  '/pwa-512x512.png',
+  '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
-  '/assets/aistudio/__________________________7b238392.png',
-  '/assets/aistudio/_________________________________80204d67.png',
+  '/assets/aistudio/Bold_WIRD_and_____Logo_f0f44247.webp',
+  '/assets/aistudio/WIRD_Bubble_Lettering_Logo_11a87a7e.webp',
+  '/assets/aistudio/WIRD______Pastel_Logo_4d410fb2.webp',
+  '/assets/aistudio/morning_watercolor_fast.webp',
+  '/assets/aistudio/evening_watercolor_fast.webp',
 ];
+
+const OFFLINE_FONT_ASSETS = [
+  '/fonts/thmanyah/thmanyah-serif-display-Regular.woff2',
+  '/fonts/thmanyah/thmanyah-serif-display-Medium.woff2',
+  '/fonts/thmanyah/thmanyah-serif-display-Bold.woff2',
+  '/fonts/thmanyah/thmanyah-serif-text-Regular.woff2',
+  '/fonts/thmanyah/thmanyah-serif-text-Medium.woff2',
+  '/fonts/thmanyah/thmanyah-serif-text-Bold.woff2',
+  '/fonts/thmanyah/thmanyah-sans-Regular.woff2',
+  '/fonts/thmanyah/thmanyah-sans-Medium.woff2',
+  '/fonts/thmanyah/thmanyah-sans-Bold.woff2',
+];
+
+export function collectLoadedSameOriginUrls(): string[] {
+  if (typeof window === 'undefined' || typeof performance === 'undefined') return [];
+  try {
+    const origin = window.location.origin;
+    const entries = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+    const urls = new Set<string>();
+    for (const entry of entries) {
+      if (!entry.name || !entry.name.startsWith(origin)) continue;
+      const pathname = new URL(entry.name).pathname;
+      if (pathname.startsWith('/api/') || pathname.startsWith('/@vite/client')) continue;
+      if (
+        pathname.startsWith('/assets/') ||
+        pathname.startsWith('/src/') ||
+        pathname.startsWith('/fonts/') ||
+        pathname.startsWith('/node_modules/.vite/') ||
+        pathname === '/manifest.webmanifest'
+      ) {
+        urls.add(entry.name);
+      }
+    }
+    return Array.from(urls);
+  } catch {
+    return [];
+  }
+}
 
 export function useOfflineCapability() {
   const [swReady, setSwReady] = useState(false);
@@ -132,20 +175,38 @@ export function useOfflineCapability() {
   }, [inspectCaches]);
 
   const warmOfflineCache = useCallback(async () => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      await inspectCaches();
+      return cachedCount > 0;
+    }
     setWarming(true);
     try {
+      const loadedUrls = collectLoadedSameOriginUrls();
+
       if ('caches' in window) {
-        const cache = await caches.open('wird-offline-shell-v1');
-        await Promise.allSettled(
-          OFFLINE_ASSETS.map(async (url) => {
-            try {
-              const res = await fetch(url);
-              if (res.ok) await cache.put(url, res);
-            } catch {
-              // Offline fallback
-            }
-          })
-        );
+        const [shellCache, imgCache, fontCache] = await Promise.all([
+          caches.open('wird-offline-shell-v2'),
+          caches.open('wird-images-v3'),
+          caches.open('wird-fonts-v2'),
+        ]);
+        await Promise.allSettled([
+          ...['/', '/index.html', '/manifest.webmanifest'].map(async (url) => {
+            const res = await fetch(url, { cache: 'no-cache' });
+            if (res.ok) await shellCache.put(new URL(url, window.location.origin).href, res);
+          }),
+          ...OFFLINE_IMAGE_ASSETS.map(async (url) => {
+            const full = new URL(url, window.location.origin).href;
+            if (await imgCache.match(full)) return;
+            const res = await fetch(full);
+            if (res.ok) await imgCache.put(full, res);
+          }),
+          ...OFFLINE_FONT_ASSETS.map(async (url) => {
+            const full = new URL(url, window.location.origin).href;
+            if (await fontCache.match(full)) return;
+            const res = await fetch(full);
+            if (res.ok) await fontCache.put(full, res);
+          }),
+        ]);
       }
 
       if ('serviceWorker' in navigator) {
@@ -153,12 +214,15 @@ export function useOfflineCapability() {
         if (reg.active) {
           await new Promise<void>((resolve) => {
             const channel = new MessageChannel();
-            const timer = setTimeout(() => resolve(), 2500);
+            const timer = setTimeout(() => resolve(), 5000);
             channel.port1.onmessage = () => {
               clearTimeout(timer);
               resolve();
             };
-            reg.active?.postMessage({ type: 'WIRD_WARM_OFFLINE' }, [channel.port2]);
+            reg.active?.postMessage(
+              { type: 'WIRD_WARM_OFFLINE', urls: loadedUrls },
+              [channel.port2]
+            );
           });
           setSwReady(true);
         }
@@ -171,7 +235,7 @@ export function useOfflineCapability() {
     } finally {
       setWarming(false);
     }
-  }, [inspectCaches]);
+  }, [cachedCount, inspectCaches]);
 
   return {
     swReady,

@@ -194,32 +194,32 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
   const isActuallyActive = caps.permission === 'granted' && isNotifActive;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 pb-14">
+    <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-14">
       {/* Header Row — cleanly aligned with shrink-0 & truncation */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={onBackHome}
-          className="min-h-[42px] px-3.5 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-semibold bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] shrink-0 cursor-pointer"
+          className="min-h-[36px] sm:min-h-[42px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] shrink-0 cursor-pointer"
         >
-          <ArrowRight className="w-4 h-4 shrink-0" />
+          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
           <span>الرئيسية</span>
         </button>
 
-        <h1 className="text-lg sm:text-2xl font-bold font-arabic-display text-black dark:text-white truncate text-center">
+        <h1 className="text-base sm:text-2xl font-bold font-arabic-display text-black dark:text-white truncate text-center">
           التنبيهات
         </h1>
 
-        <span className="max-w-[130px] truncate text-[11px] font-medium px-2.5 py-1.5 rounded-xl bg-[#F5F5F7] dark:bg-[#1C1C1E] border border-black/[0.06] dark:border-white/[0.08] text-[#6E6E73] dark:text-[#98989D] shrink-0">
+        <span className="max-w-[110px] sm:max-w-[130px] truncate text-[10px] sm:text-[11px] font-medium px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl bg-[#F5F5F7] dark:bg-[#1C1C1E] border border-black/[0.06] dark:border-white/[0.08] text-[#6E6E73] dark:text-[#98989D] shrink-0">
           {caps.platformLabel}
         </span>
       </div>
 
       {/* Permission & Activation Card */}
-      <section className="rounded-[26px] p-5 sm:p-7 bg-[#F5F5F7] dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.1] space-y-5 text-black dark:text-white overflow-hidden">
-        <div className="flex items-start gap-3.5 min-w-0">
+      <section className="rounded-[20px] sm:rounded-[26px] p-4 sm:p-7 bg-[#F5F5F7] dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.1] space-y-3.5 sm:space-y-5 text-black dark:text-white overflow-hidden">
+        <div className="flex items-start gap-3 min-w-0">
           <div
-            className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0"
             style={{
               backgroundColor: isActuallyActive ? '#81BC00' : '#4D6FF4',
               color: '#FFFFFF',
@@ -361,7 +361,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
       </section>
 
       {/* Morning & Evening Schedule & Timezone */}
-      <section className="rounded-[26px] p-5 sm:p-6 bg-[#F5F5F7] dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.1] space-y-5 text-black dark:text-white overflow-hidden">
+      <section className="rounded-[20px] sm:rounded-[26px] p-4 sm:p-6 bg-[#F5F5F7] dark:bg-[#1C1C1E] border border-black/[0.08] dark:border-white/[0.1] space-y-3.5 sm:space-y-5 text-black dark:text-white overflow-hidden">
         <div className="flex items-center gap-2.5">
           <span
             className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
@@ -369,14 +369,14 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
           >
             <Clock className="w-4 h-4 shrink-0" />
           </span>
-          <h2 className="text-base font-bold font-arabic-display">
+          <h2 className="text-sm sm:text-base font-bold font-arabic-display">
             مواعيد التذكير والمنطقة الزمنية
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {/* Morning reminder card */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] space-y-3.5 min-w-0 overflow-hidden">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] space-y-2.5 sm:space-y-3.5 min-w-0 overflow-hidden">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
@@ -413,7 +413,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
           </div>
 
           {/* Evening reminder card */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] space-y-3.5 min-w-0 overflow-hidden">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] space-y-2.5 sm:space-y-3.5 min-w-0 overflow-hidden">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
@@ -451,8 +451,8 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
         </div>
 
         {/* Timezone & Quiet Hours */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] space-y-3 min-w-0 overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] space-y-2.5 sm:space-y-3 min-w-0 overflow-hidden">
             <div className="flex items-center gap-2.5">
               <span
                 className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
@@ -478,7 +478,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
             </select>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] space-y-3 min-w-0 overflow-hidden">
+          <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.06] dark:border-white/[0.08] space-y-2.5 sm:space-y-3 min-w-0 overflow-hidden">
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-semibold truncate">ساعات الهدوء (عدم الإزعاج)</span>
               <AppleSwitch
@@ -519,7 +519,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
       </section>
 
       {/* iPhone Apple Calendar (.ics) Export Section — Free & Serverless */}
-      <section className="rounded-[26px] p-5 sm:p-6 border border-black/[0.08] dark:border-white/[0.1] bg-[#F5F5F7] dark:bg-[#1C1C1E] space-y-4 text-black dark:text-white overflow-hidden">
+      <section className="rounded-[20px] sm:rounded-[26px] p-4 sm:p-6 border border-black/[0.08] dark:border-white/[0.1] bg-[#F5F5F7] dark:bg-[#1C1C1E] space-y-3 sm:space-y-4 text-black dark:text-white overflow-hidden">
         <div className="flex items-start gap-3 min-w-0">
           <span
             className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
@@ -566,7 +566,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
       </section>
 
       {/* Delivery History */}
-      <section className="rounded-[26px] p-5 sm:p-6 border border-black/[0.08] dark:border-white/[0.1] bg-[#F5F5F7] dark:bg-[#1C1C1E] space-y-4 text-black dark:text-white overflow-hidden">
+      <section className="rounded-[20px] sm:rounded-[26px] p-4 sm:p-6 border border-black/[0.08] dark:border-white/[0.1] bg-[#F5F5F7] dark:bg-[#1C1C1E] space-y-3 sm:space-y-4 text-black dark:text-white overflow-hidden">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <span

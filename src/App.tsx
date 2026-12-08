@@ -40,7 +40,7 @@ import {
   checkAndFireLocalDueReminder,
   syncSessionCompletionToWorker,
 } from './lib/push';
-import { usePWAInstall, useOnlineStatus } from './hooks/usePWAInstall';
+import { collectLoadedSameOriginUrls, usePWAInstall, useOnlineStatus } from './hooks/usePWAInstall';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { WirdLogoMark, WirdNavLogoIcon, WirdLoadingSplash } from './components/Illustrations';
 import { HomeView, type AppRoute } from './components/HomeView';
@@ -126,13 +126,40 @@ export default function App() {
   }, [reducedMotion]);
 
   useEffect(() => {
-    registerSW({
+    const updateSW = registerSW({
       immediate: true,
+      onRegisteredSW(_swUrl, registration) {
+        if (registration && navigator.onLine) {
+          registration.update().catch(() => {});
+        }
+      },
+      onNeedRefresh() {
+        updateSW(true);
+      },
       onOfflineReady() {
         setOfflineReadyBanner(true);
         setTimeout(() => setOfflineReadyBanner(false), 5000);
       },
     });
+
+    if ('serviceWorker' in navigator && navigator.onLine) {
+      let cancelled = false;
+      const warmTimer = window.setTimeout(() => {
+        navigator.serviceWorker.ready
+          .then((reg) => {
+            if (cancelled || !reg.active || !navigator.onLine) return;
+            reg.active.postMessage({
+              type: 'WIRD_WARM_OFFLINE',
+              urls: collectLoadedSameOriginUrls(),
+            });
+          })
+          .catch(() => {});
+      }, 1500);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(warmTimer);
+      };
+    }
   }, []);
 
   // Foreground / open PWA schedule watcher (deduplicated per day + notification tag)
@@ -373,7 +400,7 @@ export default function App() {
       <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white transition-colors duration-200">
         {/* Crisp Apple Glassmorphic Top Navigation Bar */}
         <header className="sticky top-0 z-30 border-b border-black/[0.08] dark:border-white/[0.1] backdrop-blur-xl bg-white/85 dark:bg-black/85 pt-safe">
-          <div className="max-w-5xl mx-auto px-4 md:px-8 h-16 md:h-[72px] flex items-center justify-between gap-6">
+          <div className="max-w-5xl mx-auto px-3.5 sm:px-6 md:px-8 h-13 sm:h-16 md:h-[72px] flex items-center justify-between gap-4 sm:gap-6">
             {/* Zone 1: User's Official WIRD Logo */}
             <button
               type="button"
@@ -381,7 +408,7 @@ export default function App() {
               aria-label="العودة إلى الرئيسية — وِرد"
               className="flex items-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 rounded-xl py-1"
             >
-              <WirdLogoMark className="h-11 md:h-12 w-auto" />
+              <WirdLogoMark className="h-9 sm:h-11 md:h-12 w-auto" />
             </button>
 
             {/* Zone 2: Desktop Single-Line Links */}
@@ -423,7 +450,7 @@ export default function App() {
                 type="button"
                 onClick={() => handleNavigate('settings')}
                 aria-label="الإعدادات"
-                className="min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-black text-white dark:bg-white dark:text-black whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[34px] sm:min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-full sm:rounded-xl text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 bg-black text-white dark:bg-white dark:text-black whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Settings className="w-3.5 h-3.5" />
                 <span>الإعدادات</span>
@@ -433,7 +460,7 @@ export default function App() {
         </header>
 
         {/* Main Apple Black & White Viewport */}
-        <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 md:px-8 pt-5 sm:pt-6 pb-24 md:pb-12">
+        <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 md:px-8 pt-3 sm:pt-6 pb-20 sm:pb-24 md:pb-12">
           {route === 'home' && (
             <HomeView
               isDark={isDark}
@@ -574,13 +601,13 @@ export default function App() {
 
         {/* Offline Connectivity & Ready Toast */}
         {!isOnline && (
-          <div className="fixed bottom-20 md:bottom-5 left-4 z-50 flex items-center gap-2 rounded-2xl bg-black text-white dark:bg-white dark:text-black px-4 py-2.5 text-xs font-semibold shadow-lg">
+          <div className="fixed bottom-[4.25rem] md:bottom-5 left-3 right-3 sm:right-auto sm:left-4 z-50 flex items-center justify-center sm:justify-start gap-2 rounded-2xl bg-black text-white dark:bg-white dark:text-black px-3.5 py-2 text-[11px] sm:text-xs font-semibold shadow-lg">
             <WifiOff className="w-3.5 h-3.5 shrink-0" />
-            <span>وضع عدم الاتصال — جميع الأذكار والعدادات تعمل بدون نت</span>
+            <span>وضع عدم الاتصال — الأذكار والعدادات تعمل بدون نت</span>
           </div>
         )}
         {isOnline && offlineReadyBanner && (
-          <div className="fixed bottom-20 md:bottom-5 left-4 z-50 flex items-center gap-2 rounded-2xl bg-[#81BC00] text-white px-4 py-2 text-xs font-semibold shadow-lg">
+          <div className="fixed bottom-[4.25rem] md:bottom-5 left-3 right-3 sm:right-auto sm:left-4 z-50 flex items-center justify-center sm:justify-start gap-2 rounded-2xl bg-[#81BC00] text-white px-3.5 py-2 text-[11px] sm:text-xs font-semibold shadow-lg">
             <span>التطبيق جاهز الآن للعمل بدون إنترنت ✓</span>
           </div>
         )}

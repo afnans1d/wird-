@@ -15,14 +15,7 @@ export default defineConfig(() => {
         srcDir: 'src',
         filename: 'sw.ts',
         registerType: 'autoUpdate',
-        includeAssets: [
-          'logo.png',
-          'wird-logo-cropped.png',
-          'apple-touch-icon.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-        ],
+        includeAssets: [],
         manifest: {
           id: '/',
           name: 'WIRD | وِرد — أذكار الصباح والمساء',
@@ -58,7 +51,18 @@ export default defineConfig(() => {
           ],
         },
         injectManifest: {
-          globPatterns: ['**/*.{js,css,html,ico,png,jpeg,webp,svg,woff,woff2,json}'],
+          globPatterns: [
+            'index.html',
+            'manifest.webmanifest',
+            'icon.svg',
+            'apple-touch-icon.png',
+            'pwa-*.png',
+            'logo.png',
+            'wird-logo-cropped.png',
+            'assets/*.{js,css}',
+            'assets/aistudio/*.webp',
+            'fonts/thmanyah/*.woff2',
+          ],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         },
         devOptions: {

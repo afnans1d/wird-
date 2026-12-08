@@ -144,7 +144,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           reducedMotion={reducedMotion}
           onActivate={onIncrement}
           ariaLabel={isCompleted ? 'تم إتمام الذكر' : 'اضغط لإتمام الذكر مرة واحدة'}
-          className="w-full max-w-xs mx-auto min-h-[64px] px-6 py-4 rounded-full flex items-center justify-center gap-3 font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:cursor-default"
+          className="w-full max-w-[290px] sm:max-w-xs mx-auto min-h-[50px] sm:min-h-[60px] px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full flex items-center justify-center gap-2.5 sm:gap-3 font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer disabled:cursor-default"
           style={{
             backgroundColor: isCompleted ? accent : pillSurface,
             color: isCompleted ? contrastOnAccent : cardInk,
@@ -152,15 +152,15 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           }}
         >
           <span
-            className="w-8 h-8 rounded-full flex items-center justify-center transition-colors"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors shrink-0"
             style={{
               backgroundColor: isCompleted ? contrastOnAccent : trackBg,
               color: isCompleted ? accent : cardInk,
             }}
           >
-            <Check className="w-4 h-4 stroke-[2.5]" />
+            <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
           </span>
-          <span className="text-base font-semibold">
+          <span className="text-sm sm:text-base font-semibold">
             {isCompleted ? 'تم الذكر بحمد الله' : 'اضغط عند القراءة (مرة واحدة)'}
           </span>
         </CounterTapSurface>
@@ -176,14 +176,14 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           reducedMotion={reducedMotion}
           onActivate={onIncrement}
           ariaLabel={`التكرار ${current} من ${target}`}
-          className="w-full max-w-xs mx-auto py-4 px-7 rounded-full flex flex-col items-center gap-3 transition-all cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="w-full max-w-[290px] sm:max-w-xs mx-auto py-3 sm:py-4 px-5 sm:px-7 rounded-full flex flex-col items-center gap-2 sm:gap-3 transition-all cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{
             backgroundColor: pillSurface,
             color: cardInk,
             border: `1.5px solid ${swatch.borderLight}`,
           }}
         >
-          <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3">
             {Array.from({ length: target }).map((_, idx) => {
               const filled = idx < current;
               return (
@@ -196,7 +196,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
                       : { scale: filled ? 1.04 : 1 }
                   }
                   transition={{ duration: 0.18 }}
-                  className="w-11 h-11 rounded-full flex items-center justify-center transition-colors"
+                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-colors"
                   style={{
                     backgroundColor: filled ? accent : trackBg,
                     color: filled ? contrastOnAccent : cardInk,
@@ -204,15 +204,15 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
                   }}
                 >
                   {filled ? (
-                    <Check className="w-5 h-5 stroke-[2.5]" />
+                    <Check className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
                   ) : (
-                    <span className="font-numeric text-sm font-semibold">{idx + 1}</span>
+                    <span className="font-numeric text-xs sm:text-sm font-semibold">{idx + 1}</span>
                   )}
                 </motion.div>
               );
             })}
           </div>
-          <span className="text-xs font-medium opacity-85">
+          <span className="text-[11px] sm:text-xs font-medium opacity-85">
             {isCompleted
               ? target === 4
                 ? 'اكتملت الأربع مرات'
@@ -255,10 +255,10 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           reducedMotion={reducedMotion}
           onActivate={onIncrement}
           ariaLabel={`التكرار ${current} من 7`}
-          className="relative mx-auto flex items-center justify-center w-[156px] h-[156px] rounded-full cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="relative mx-auto flex items-center justify-center w-[124px] h-[124px] sm:w-[156px] sm:h-[156px] rounded-full cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
           style={{ color: cardInk }}
         >
-          <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible">
+          <svg viewBox={`0 0 ${size} ${size}`} className="w-[118px] h-[118px] sm:w-[148px] sm:h-[148px] overflow-visible">
             {Array.from({ length: segments }).map((_, idx) => {
               const start = idx * (segAngle + gapAngle);
               const end = start + segAngle;
@@ -320,10 +320,10 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
         reducedMotion={reducedMotion}
         onActivate={onIncrement}
         ariaLabel={`العداد ${current} من ${target}`}
-        className="relative mx-auto flex items-center justify-center w-[168px] h-[168px] rounded-full cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="relative mx-auto flex items-center justify-center w-[132px] h-[132px] sm:w-[168px] sm:h-[168px] rounded-full cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2"
         style={{ color: cardInk }}
       >
-        <svg width={ringSize} height={ringSize} className="-rotate-90">
+        <svg viewBox={`0 0 ${ringSize} ${ringSize}`} className="w-[126px] h-[126px] sm:w-[160px] sm:h-[160px] -rotate-90">
           <circle
             cx={ringSize / 2}
             cy={ringSize / 2}
@@ -384,12 +384,12 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
       {renderVisualCounter()}
 
       {/* Accessible Undo & Manual Correction Controls */}
-      <div className="flex items-center justify-center gap-3 text-xs">
+      <div className="flex items-center justify-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs">
         <button
           type="button"
           onClick={onUndo}
           disabled={current === 0}
-          className="min-h-[40px] px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 opacity-85 hover:opacity-100 disabled:opacity-35 transition-opacity cursor-pointer disabled:cursor-default"
+          className="min-h-[34px] sm:min-h-[40px] px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full flex items-center gap-1.5 opacity-85 hover:opacity-100 disabled:opacity-35 transition-opacity cursor-pointer disabled:cursor-default"
           style={{
             backgroundColor: secondarySurface,
             color: cardInk,
@@ -403,7 +403,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           <button
             type="button"
             onClick={() => setShowManual((v) => !v)}
-            className="min-h-[40px] px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 opacity-85 hover:opacity-100 transition-opacity cursor-pointer"
+            className="min-h-[34px] sm:min-h-[40px] px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full flex items-center gap-1.5 opacity-85 hover:opacity-100 transition-opacity cursor-pointer"
             style={{
               backgroundColor: secondarySurface,
               color: cardInk,

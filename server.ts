@@ -776,6 +776,7 @@ async function startServer() {
     // Never cache the Service Worker or HTML entry so PWA updates & offline shell propagate cleanly
     app.get('/sw.js', (_req: Request, res: Response) => {
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('Service-Worker-Allowed', '/');
       res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
       res.sendFile(path.join(distDir, 'sw.js'));
     });

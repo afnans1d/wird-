@@ -39,10 +39,10 @@ interface AdhkarSessionViewProps {
 }
 
 const FONT_SIZE_CLASSES: Record<FontSizeScale, string> = {
-  sm: 'text-xl md:text-2xl leading-[2.05]',
-  md: 'text-2xl md:text-[28px] leading-[2.1]',
-  lg: 'text-[26px] md:text-[32px] leading-[2.15]',
-  xl: 'text-[30px] md:text-[38px] leading-[2.2]',
+  sm: 'text-[16px] sm:text-xl md:text-2xl leading-[1.8] sm:leading-[2.05]',
+  md: 'text-[18px] sm:text-2xl md:text-[28px] leading-[1.85] sm:leading-[2.1]',
+  lg: 'text-[19px] sm:text-[26px] md:text-[32px] leading-[1.9] sm:leading-[2.15]',
+  xl: 'text-[22px] sm:text-[30px] md:text-[38px] leading-[1.95] sm:leading-[2.2]',
 };
 
 export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
@@ -513,16 +513,16 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
   const cardPillBg = isWhiteInkLight ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.6)';
 
   return (
-    <div className="max-w-2xl mx-auto space-y-5 pb-12 overflow-x-clip">
+    <div className="max-w-2xl mx-auto space-y-2.5 sm:space-y-4 md:space-y-5 pb-6 sm:pb-12 overflow-x-clip">
       {/* Apple Clean Monochrome Session Bar */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={onBackHome}
-            className="min-h-[42px] px-3.5 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-semibold bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
+            className="min-h-[36px] sm:min-h-[42px] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-semibold bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
           >
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>الرئيسية</span>
           </button>
 
@@ -532,21 +532,21 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
               onClick={previousCard}
               title="العودة للبطاقة السابقة"
               aria-label="العودة للبطاقة السابقة"
-              className="w-10 h-10 rounded-2xl flex items-center justify-center bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           )}
         </div>
 
-        <div className="text-center">
-          <div className="text-[11px] font-medium text-[#6E6E73] dark:text-[#98989D]">
+        <div className="text-center min-w-0">
+          <div className="text-[10px] sm:text-[11px] font-medium text-[#6E6E73] dark:text-[#98989D] truncate">
             {period === 'morning' ? 'أذكار الصباح · حصن المسلم' : 'أذكار المساء · حصن المسلم'}
           </div>
-          <div className="font-numeric text-sm font-bold text-black dark:text-white">
+          <div className="font-numeric text-xs sm:text-sm font-bold text-black dark:text-white">
             {currentIndex + 1} / {items.length}
-            <span className="mx-1.5 opacity-30">·</span>
-            <span className="text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
+            <span className="mx-1 sm:mx-1.5 opacity-30">·</span>
+            <span className="text-[11px] sm:text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
               مُتمّ {completedIds.length}
             </span>
           </div>
@@ -558,9 +558,9 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
             onClick={onFontSizeCycle}
             title="تغيير حجم الخط"
             aria-label="تغيير حجم الخط"
-            className="w-10 h-10 rounded-2xl flex items-center justify-center bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
           >
-            <Type className="w-4 h-4" />
+            <Type className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
 
           <button
@@ -568,7 +568,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
             onClick={() => setQuietMode((q) => !q)}
             title={quietMode ? 'إظهار المعنى والمصدر' : 'وضع القراءة الهادئ'}
             aria-label={quietMode ? 'إظهار المعنى والمصدر' : 'وضع القراءة الهادئ'}
-            className="w-10 h-10 rounded-2xl flex items-center justify-center border transition-colors cursor-pointer"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center border transition-colors cursor-pointer"
             style={{
               backgroundColor: quietMode
                 ? isDark
@@ -587,7 +587,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
               borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
             }}
           >
-            {quietMode ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+            {quietMode ? <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <EyeOff className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           </button>
         </div>
       </div>
@@ -604,9 +604,9 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
       </div>
 
       {/* Swipe Gesture Hint */}
-      <div className="flex items-center justify-center gap-2 text-xs text-[#6E6E73] dark:text-[#98989D]">
-        <Hand className="w-3.5 h-3.5" />
-        <span>اسحب البطاقة لليمين للانتقال للتالي — أو لليسار للرجوع</span>
+      <div className="flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-[#6E6E73] dark:text-[#98989D]">
+        <Hand className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+        <span className="truncate">اسحب لليمين للتالي — أو لليسار للرجوع</span>
       </div>
 
       {/* Single Active Card ONLY — Zero stacked layers underneath */}
@@ -624,14 +624,14 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
           touchAction: 'pan-y',
           willChange: 'transform, opacity',
         }}
-        className="rounded-[36px] p-6 md:p-9 border shadow-card-apple space-y-6 select-none cursor-grab active:cursor-grabbing"
+        className="rounded-[24px] sm:rounded-[32px] md:rounded-[36px] p-4 sm:p-6 md:p-9 border shadow-card-apple space-y-3.5 sm:space-y-5 md:space-y-6 select-none cursor-grab active:cursor-grabbing"
       >
         {/* Card Header */}
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-2.5 sm:gap-3">
           <div className="space-y-1">
             {(isItemDone || isSkipped) && (
               <div
-                className="flex flex-wrap items-center gap-2 text-xs font-semibold"
+                className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-semibold"
                 style={{ color: accentColor }}
               >
                 {isItemDone && (
@@ -653,13 +653,13 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
               type="button"
               onClick={() => onToggleFavorite(activeItem.id)}
               aria-label={isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}
-              className="w-11 h-11 rounded-2xl flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
+              className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
               style={{
                 backgroundColor: cardPillBg,
               }}
             >
               <Heart
-                className="w-5 h-5"
+                className="w-4 h-4 sm:w-5 sm:h-5"
                 fill={isFav ? '#FF5099' : 'none'}
                 stroke={isFav ? '#FF5099' : 'currentColor'}
               />
@@ -670,7 +670,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
               onClick={handleSkip}
               aria-label="تخطي هذا الذكر"
               title="تخطي الذكر (لا يُحتسب ضمن الأذكار المُتمّة)"
-              className="min-h-[44px] px-3 rounded-2xl flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
+              className="min-h-[36px] sm:min-h-[44px] px-2.5 sm:px-3 rounded-xl sm:rounded-2xl flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-semibold cursor-pointer"
               style={{
                 backgroundColor: cardPillBg,
               }}
@@ -682,7 +682,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
         </div>
 
         {/* Complete Authentic Arabic Dhikr Text */}
-        <div className="py-2 md:py-4 text-center">
+        <div className="py-1 sm:py-2 md:py-4 text-center">
           <p
             className={`font-arabic-quran font-normal ${FONT_SIZE_CLASSES[fontSize]}`}
             style={{ textWrap: 'pretty' }}
@@ -692,7 +692,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
         </div>
 
         {/* Interactive Repetition Counter */}
-        <div data-no-swipe="true" className="pt-1">
+        <div data-no-swipe="true" className="pt-0.5 sm:pt-1">
           <RepetitionCounter
             key={activeItem.id}
             current={activeCount}
@@ -744,34 +744,34 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
         {/* Meaning, Established Virtue & Source Citations (hidden in Quiet Reading Mode) */}
         {!quietMode && (
           <div
-            className="space-y-4 pt-5 border-t"
+            className="space-y-3 sm:space-y-4 pt-3.5 sm:pt-5 border-t"
             style={{ borderColor: swatch.borderLight }}
           >
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <h3
-                className="text-xs font-bold flex items-center gap-1.5"
+                className="text-[11px] sm:text-xs font-bold flex items-center gap-1.5"
                 style={{ color: accentColor }}
               >
-                <BookOpenText className="w-4 h-4" />
+                <BookOpenText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>معنى الذكر</span>
               </h3>
-              <p className="text-sm leading-relaxed opacity-95">{activeItem.meaning}</p>
+              <p className="text-xs sm:text-sm leading-relaxed opacity-95">{activeItem.meaning}</p>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <h3
-                className="text-xs font-bold flex items-center gap-1.5"
+                className="text-[11px] sm:text-xs font-bold flex items-center gap-1.5"
                 style={{ color: accentColor }}
               >
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>الفضل الوارد</span>
               </h3>
               {activeItem.establishedVirtue ? (
-                <p className="text-sm leading-relaxed opacity-95">
+                <p className="text-xs sm:text-sm leading-relaxed opacity-95">
                   {activeItem.establishedVirtue}
                 </p>
               ) : (
-                <p className="text-xs leading-relaxed opacity-80">
+                <p className="text-[11px] sm:text-xs leading-relaxed opacity-80">
                   ذِكر مأثور ثابت في حصن المسلم والسنة النبوية؛ ولم يُذكر في نص روايته ثواب عددي خاص، وفضله في عموم ذكر الله والدعاء والتوكل عليه.
                 </p>
               )}
@@ -779,21 +779,21 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
 
             {activeItem.scholarlyNote && (
               <div
-                className="p-3.5 rounded-2xl text-xs leading-relaxed flex items-start gap-2"
+                className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs leading-relaxed flex items-start gap-2"
                 style={{
                   backgroundColor: cardPillBg,
                 }}
               >
-                <Info className="w-4 h-4 shrink-0 mt-0.5 opacity-85" />
+                <Info className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5 opacity-85" />
                 <span>{activeItem.scholarlyNote}</span>
               </div>
             )}
 
             <div
               data-no-swipe="true"
-              className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs opacity-85"
+              className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 pt-0.5 sm:pt-1 text-[11px] sm:text-xs opacity-85"
             >
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
                 <span className="font-semibold">{activeItem.sourceCollection}</span>
                 <span aria-hidden="true">·</span>
                 <span>{activeItem.hadithOrVerseRef}</span>
@@ -806,12 +806,12 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
       </article>
 
       {/* Clean Single-Row Quick Navigation Controls */}
-      <div className="flex items-center justify-between gap-3 pt-1">
+      <div className="flex items-center justify-between gap-2.5 sm:gap-3 pt-0.5 sm:pt-1">
         <button
           type="button"
           onClick={previousCard}
           disabled={currentIndex === 0}
-          className="min-h-[44px] px-4 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-semibold bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] disabled:opacity-35 cursor-pointer disabled:cursor-default transition-opacity"
+          className="min-h-[40px] sm:min-h-[44px] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-1.5 text-xs font-semibold bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] disabled:opacity-35 cursor-pointer disabled:cursor-default transition-opacity"
         >
           <ChevronRight className="w-4 h-4" />
           <span>السابق</span>
@@ -820,7 +820,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
         <button
           type="button"
           onClick={advanceCard}
-          className="min-h-[44px] px-5 py-2 rounded-2xl flex items-center gap-1.5 text-xs font-semibold bg-black text-white dark:bg-white dark:text-black cursor-pointer transition-transform active:scale-95"
+          className="min-h-[40px] sm:min-h-[44px] px-4 sm:px-5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-1.5 text-xs font-semibold bg-black text-white dark:bg-white dark:text-black cursor-pointer transition-transform active:scale-95"
         >
           <span>{currentIndex === items.length - 1 ? 'إتمام الورد' : 'التالي'}</span>
           <ChevronLeft className="w-4 h-4" />
