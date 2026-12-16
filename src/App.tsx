@@ -2,7 +2,6 @@ import React, { useEffect, useState, useCallback } from 'react';
 import {
   Heart,
   BookOpen,
-  Bell,
   Settings,
   WifiOff,
 } from 'lucide-react';
@@ -115,8 +114,8 @@ export default function App() {
   const [splashFading, setSplashFading] = useState(false);
 
   useEffect(() => {
-    const fadeDelay = reducedMotion ? 220 : 850;
-    const hideDelay = fadeDelay + 320;
+    const fadeDelay = reducedMotion ? 600 : 2600;
+    const hideDelay = fadeDelay + 400;
     const t1 = window.setTimeout(() => setSplashFading(true), fadeDelay);
     const t2 = window.setTimeout(() => setShowSplash(false), hideDelay);
     return () => {
@@ -400,7 +399,7 @@ export default function App() {
       <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white transition-colors duration-200">
         {/* Crisp Apple Glassmorphic Top Navigation Bar */}
         <header className="sticky top-0 z-30 border-b border-black/[0.08] dark:border-white/[0.1] backdrop-blur-xl bg-white/85 dark:bg-black/85 pt-safe">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 h-14 sm:h-16 md:h-[72px] flex items-center justify-between gap-4 sm:gap-6">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 h-14 sm:h-16 md:h-[72px] flex items-center justify-center md:justify-between gap-4 sm:gap-6">
             {/* Zone 1: User's Official WIRD Logo */}
             <button
               type="button"
@@ -444,8 +443,8 @@ export default function App() {
               })}
             </nav>
 
-            {/* Zone 3: Settings */}
-            <div className="flex items-center gap-2 shrink-0">
+            {/* Zone 3: Settings (Desktop header; on mobile Settings lives in the bottom tab bar) */}
+            <div className="hidden md:flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => handleNavigate('settings')}
@@ -624,7 +623,7 @@ export default function App() {
                   { id: 'home', label: 'الرئيسية', icon: null, activeColor: '#FF5099' },
                   { id: 'favorites', label: 'المفضلة', icon: Heart, activeColor: '#4D6FF4' },
                   { id: 'library', label: 'المكتبة', icon: BookOpen, activeColor: '#81BC00' },
-                  { id: 'notifications', label: 'التنبيهات', icon: Bell, activeColor: '#FFAF22' },
+                  { id: 'settings', label: 'الإعدادات', icon: Settings, activeColor: '#FFAF22' },
                 ] as const
               ).map((tab) => {
                 const Icon = tab.icon;

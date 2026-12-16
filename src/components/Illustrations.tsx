@@ -57,7 +57,7 @@ export const WirdLoadingSplash: React.FC<{ visible: boolean; fading: boolean }> 
   return (
     <div
       aria-label="جاري تحميل وِرد"
-      className={`fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center transition-opacity duration-300 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       style={{ backgroundColor: '#FBBDCF' }}
@@ -68,6 +68,15 @@ export const WirdLoadingSplash: React.FC<{ visible: boolean; fading: boolean }> 
         referrerPolicy="no-referrer"
         className="w-full h-full max-w-md max-h-[100dvh] object-contain select-none"
       />
+      <p
+        className="absolute inset-x-4 text-center text-[13px] sm:text-sm font-medium font-arabic-display tracking-wide select-none"
+        style={{
+          color: '#D75678',
+          bottom: 'max(1rem, env(safe-area-inset-bottom))',
+        }}
+      >
+        تم التطوير بواسطة <span dir="ltr" className="font-semibold">Afnan Al Mutairi</span>
+      </p>
     </div>
   );
 };

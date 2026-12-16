@@ -215,7 +215,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const isOfflineReady = swReady && cachedCount > 0;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-14">
+    <div className="max-w-3xl mx-auto min-h-[calc(100dvh-10.5rem)] md:min-h-[calc(100dvh-9rem)] flex flex-col pb-2 sm:pb-4">
+      <div className="space-y-4 sm:space-y-6">
       {/* Header Row */}
       <div className="flex items-center justify-between gap-2.5 sm:gap-3">
         <button
@@ -421,6 +422,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <ChevronLeft className="w-4 h-4 shrink-0 opacity-60" />
         </button>
       </section>
+      </div>
+
+      <footer className="mt-auto pt-10 pb-1 text-center">
+        <p className="text-xs font-medium text-[#8E8E93] dark:text-[#8E8E93]">
+          تم التطوير بواسطة <span dir="ltr" className="font-semibold">Afnan Al Mutairi</span>
+        </p>
+      </footer>
     </div>
   );
 };
