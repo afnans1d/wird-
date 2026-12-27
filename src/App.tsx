@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   Heart,
-  BookOpen,
   Settings,
   WifiOff,
 } from 'lucide-react';
@@ -48,7 +47,6 @@ import { CompletionView } from './components/CompletionView';
 import {
   FavoritesView,
   HistoryView,
-  LibraryView,
 } from './components/CollectionViews';
 import { NotificationsView } from './components/NotificationsView';
 import {
@@ -548,16 +546,6 @@ export default function App() {
             />
           )}
 
-          {route === 'library' && (
-            <LibraryView
-              isDark={isDark}
-              favorites={favorites}
-              onToggleFavorite={handleToggleFavorite}
-              onOpenDhikr={handleOpenDhikrFromLibrary}
-              onBackHome={() => handleNavigate('home')}
-            />
-          )}
-
           {route === 'history' && (
             <HistoryView
               history={history}
@@ -624,12 +612,11 @@ export default function App() {
             aria-label="التنقل السريع"
             className="md:hidden shrink-0 z-40 touch-none border-t border-black/[0.08] dark:border-white/[0.1] backdrop-blur-xl bg-white/90 dark:bg-black/90 pb-safe"
           >
-            <div className="grid grid-cols-4 h-14">
+            <div className="grid grid-cols-3 h-14">
               {(
                 [
                   { id: 'home', label: 'الرئيسية', icon: null, activeColor: '#FF5099' },
                   { id: 'favorites', label: 'المفضلة', icon: Heart, activeColor: '#4D6FF4' },
-                  { id: 'library', label: 'المكتبة', icon: BookOpen, activeColor: '#81BC00' },
                   { id: 'settings', label: 'الإعدادات', icon: Settings, activeColor: '#FFAF22' },
                 ] as const
               ).map((tab) => {
