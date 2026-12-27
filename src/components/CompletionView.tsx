@@ -28,7 +28,7 @@ export const CompletionView: React.FC<CompletionViewProps> = ({
     <>
       <PaperConfettiBurst reducedMotion={reducedMotion} />
 
-      <div className="max-w-2xl mx-auto py-4 sm:py-8 md:py-12 px-1 sm:px-2">
+      <div className="w-full max-w-2xl mx-auto py-4 sm:py-8 md:py-12 px-1 sm:px-2">
         <div className="relative">
           <motion.div
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.95, y: 16 }}

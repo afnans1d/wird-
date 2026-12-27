@@ -1,6 +1,6 @@
-import React, { useId, useRef, useState } from 'react';
+import React, { useId, useRef } from 'react';
 import { motion } from 'motion/react';
-import { Check, RotateCcw, SlidersHorizontal, Plus, Minus } from 'lucide-react';
+import { Check, RotateCcw } from 'lucide-react';
 import type { PastelSwatch } from '../design/tokens';
 
 interface RepetitionCounterProps {
@@ -12,7 +12,7 @@ interface RepetitionCounterProps {
   reducedMotion: boolean;
   onIncrement: () => void;
   onUndo: () => void;
-  onSetCount: (value: number) => void;
+  onSetCount?: (value: number) => void;
 }
 
 function getRelativeLuminance(hex: string): number {
@@ -112,9 +112,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
   reducedMotion,
   onIncrement,
   onUndo,
-  onSetCount,
 }) => {
-  const [showManual, setShowManual] = useState(false);
   const isCompleted = current >= target;
   const isFinalTap = hapticsEnabled && !isCompleted && current === target - 1;
   const accent = swatch.accentLight;
@@ -383,8 +381,8 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
     <div className="flex flex-col items-center gap-3">
       {renderVisualCounter()}
 
-      {/* Accessible Undo & Manual Correction Controls */}
-      <div className="flex items-center justify-center gap-3 text-xs">
+      {/* Accessible Undo Control */}
+      <div className="flex items-center justify-center text-xs">
         <button
           type="button"
           onClick={onUndo}
@@ -398,60 +396,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
           <RotateCcw className="w-3.5 h-3.5" />
           <span>تراجع</span>
         </button>
-
-        {target > 1 && (
-          <button
-            type="button"
-            onClick={() => setShowManual((v) => !v)}
-            className="min-h-[38px] sm:min-h-[40px] px-4 py-1.5 rounded-full flex items-center gap-1.5 opacity-85 hover:opacity-100 transition-opacity cursor-pointer"
-            style={{
-              backgroundColor: secondarySurface,
-              color: cardInk,
-            }}
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            <span>تصحيح يدوي</span>
-          </button>
-        )}
       </div>
-
-      {showManual && target > 1 && (
-        <div
-          className="flex items-center gap-2 px-3 py-2 rounded-2xl"
-          style={{
-            backgroundColor: pillSurface,
-            color: cardInk,
-            border: `1px solid ${swatch.borderLight}`,
-          }}
-        >
-          <button
-            type="button"
-            onClick={() => onSetCount(Math.max(0, current - 1))}
-            aria-label="إنقاص واحد"
-            className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-black/10 cursor-pointer"
-          >
-            <Minus className="w-4 h-4" />
-          </button>
-          <span className="font-numeric text-sm font-semibold min-w-[54px] text-center">
-            {current} / {target}
-          </span>
-          <button
-            type="button"
-            onClick={() => onSetCount(Math.min(target, current + 1))}
-            aria-label="زيادة واحد"
-            className="w-10 h-10 rounded-xl flex items-center justify-center hover:bg-black/10 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onSetCount(0)}
-            className="px-2.5 h-10 rounded-xl text-xs font-medium hover:bg-black/10 cursor-pointer"
-          >
-            تصفير
-          </button>
-        </div>
-      )}
     </div>
   );
 };

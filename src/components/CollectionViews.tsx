@@ -9,7 +9,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { VERIFIED_ADHKAR, type DhikrItem } from '../data/adhkar';
-import { PALETTE_SWATCHES } from '../design/tokens';
+import { getDarkerCardShade, PALETTE_SWATCHES } from '../design/tokens';
 import type { HistoryRecord } from '../lib/storage';
 import { DhikrText } from './DhikrText';
 
@@ -56,7 +56,7 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
   );
 
   return (
-    <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-12">
+    <div className="w-full max-w-4xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-12">
       <div className="flex items-center justify-between gap-3 sm:gap-4">
         <button
           type="button"
@@ -134,7 +134,12 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
                     </button>
                   </div>
                   <p className="font-arabic-quran text-sm sm:text-base leading-[1.8] sm:leading-[1.95] line-clamp-2 sm:line-clamp-3">
-                    <DhikrText text={item.arabicText} accentColor={accent} compact />
+                    <DhikrText
+                      text={item.arabicText}
+                      accentColor={accent}
+                      verseColor={getDarkerCardShade(swatch.surfaceLight)}
+                      compact
+                    />
                   </p>
                 </div>
 
@@ -189,7 +194,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   }, [filter, queryText]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-12">
+    <div className="w-full max-w-5xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-12">
       <div className="flex items-center justify-between gap-2 sm:gap-3">
         <button
           type="button"
@@ -314,7 +319,12 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   </div>
 
                   <p className="font-arabic-quran text-sm sm:text-base leading-[1.8] sm:leading-[1.95] line-clamp-2 sm:line-clamp-3">
-                    <DhikrText text={item.arabicText} accentColor={accent} compact />
+                    <DhikrText
+                      text={item.arabicText}
+                      accentColor={accent}
+                      verseColor={getDarkerCardShade(swatch.surfaceLight)}
+                      compact
+                    />
                   </p>
                   <p className="text-[11px] sm:text-xs opacity-85 leading-relaxed line-clamp-2">{item.meaning}</p>
                 </div>
@@ -362,7 +372,7 @@ interface HistoryViewProps {
 
 export const HistoryView: React.FC<HistoryViewProps> = ({ history, isDark, onBackHome }) => {
   return (
-    <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-12">
+    <div className="w-full max-w-3xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-12">
       <div className="flex items-center justify-between gap-3 sm:gap-4">
         <button
           type="button"

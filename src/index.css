@@ -118,14 +118,38 @@
     background-color: var(--wird-canvas);
     color: var(--wird-ink);
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
   }
 
   body {
     font-family: var(--font-arabic-body);
     background-color: var(--wird-canvas);
     color: var(--wird-ink);
-    min-height: 100dvh;
-    overflow-x: hidden;
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   input[type='time'] {
@@ -171,6 +195,9 @@
 
 .font-quran-uthmani {
   font-family: var(--font-quran-uthmani);
+  font-weight: 700;
+  font-synthesis: weight;
+  font-synthesis-weight: auto;
   line-height: 2.25;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
 }

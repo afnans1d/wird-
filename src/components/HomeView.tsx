@@ -1,9 +1,7 @@
 import React from 'react';
 import {
   Heart,
-  BookOpen,
   Bell,
-  Download,
   CheckCircle2,
   ChevronLeft,
 } from 'lucide-react';
@@ -55,7 +53,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onNavigate,
   onSwitchPeriodMode,
   onOpenCompletion,
-  isInstalled,
 }) => {
   // Light mode = Morning Adhkar ONLY; Dark/Night mode = Evening Adhkar ONLY
   const activePeriod: 'morning' | 'evening' = isDark ? 'evening' : 'morning';
@@ -96,14 +93,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
       accentFg: '#FFFFFF',
     },
     {
-      route: 'library',
-      title: 'جميع الأذكار',
-      detail: 'تصفح وبحث',
-      icon: <BookOpen className="w-4 h-4" />,
-      accentBg: '#54ADD4', // atlantic blue
-      accentFg: '#FFFFFF',
-    },
-    {
       route: 'notifications',
       title: 'التنبيهات',
       detail: 'مواعيد التذكير',
@@ -114,7 +103,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   ];
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5 sm:space-y-7 md:space-y-8 pb-8 sm:pb-12">
+    <div className="w-full max-w-3xl mx-auto space-y-5 sm:space-y-7 md:space-y-8 pb-2 sm:pb-6">
       {/* Apple Large Title Header + Morning/Night Mode Switch */}
       <section className="flex items-center justify-between gap-3 pt-1 sm:pt-2">
         <div className="space-y-1 min-w-0">
@@ -239,31 +228,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </button>
         ))}
-
-        {!isInstalled && (
-          <button
-            type="button"
-            onClick={() => onNavigate('install')}
-            className="w-full px-4 sm:px-5 py-3.5 min-h-[56px] sm:min-h-[58px] flex items-center justify-between gap-3.5 sm:gap-4 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors cursor-pointer text-right"
-          >
-            <div className="flex items-center gap-3.5 min-w-0">
-              <span
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shrink-0 bg-black text-white dark:bg-white dark:text-black"
-              >
-                <Download className="w-4 h-4" />
-              </span>
-              <span className="text-[15px] sm:text-base font-semibold text-black dark:text-white truncate">
-                تثبيت التطبيق على جهازك
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 text-xs sm:text-[13px] text-[#6E6E73] dark:text-[#98989D] shrink-0">
-              <span className="hidden sm:inline">iPhone · Android · Mac</span>
-              <span className="sm:hidden">iOS · Android</span>
-              <ChevronLeft className="w-4 h-4 opacity-60" />
-            </div>
-          </button>
-        )}
       </section>
     </div>
   );

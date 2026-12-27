@@ -3,6 +3,7 @@ import React from 'react';
 interface DhikrTextProps {
   text: string;
   accentColor?: string;
+  verseColor?: string;
   compact?: boolean;
 }
 
@@ -40,30 +41,50 @@ function renderAyahTokens(input: string, accentColor?: string): React.ReactNode 
  * (`Amiri Quran`) for Quranic verses, placing Basmala/Isti'adha on its own top line
  * above the verses, and converting numbered Ayah markers (`۝١`, `۝٢٥٥`) into medallions.
  */
-export const DhikrText: React.FC<DhikrTextProps> = ({ text, accentColor, compact = false }) => {
+export const DhikrText: React.FC<DhikrTextProps> = ({
+  text,
+  accentColor,
+  verseColor,
+  compact = false,
+}) => {
   const isQuranic = text.includes('﴿') || text.includes('۝');
   const headerMatch = isQuranic ? text.match(QURAN_HEADER_REGEX) : null;
+  const resolvedVerseColor = verseColor || undefined;
+  const medallionColor = verseColor || accentColor;
 
   if (headerMatch) {
     const [, openingLine, versesBody] = headerMatch;
     return (
       <>
         <span
-          className={`block font-quran-uthmani opacity-90 ${
+          className={`block font-quran-uthmani font-bold opacity-90 ${
             compact ? 'text-[0.88em] leading-[1.85] mb-1' : 'text-[0.82em] leading-[1.95] mb-3.5'
           }`}
+          style={resolvedVerseColor ? { color: resolvedVerseColor } : undefined}
         >
           {openingLine}
         </span>
-        <span className="block font-quran-uthmani">{renderAyahTokens(versesBody, accentColor)}</span>
+        <span
+          className="block font-quran-uthmani font-bold"
+          style={resolvedVerseColor ? { color: resolvedVerseColor } : undefined}
+        >
+          {renderAyahTokens(versesBody, medallionColor)}
+        </span>
       </>
     );
   }
 
-  const rendered = renderAyahTokens(text, accentColor);
+  const rendered = renderAyahTokens(text, isQuranic ? medallionColor : accentColor);
 
   if (isQuranic) {
-    return <span className="font-quran-uthmani inline">{rendered}</span>;
+    return (
+      <span
+        className="font-quran-uthmani font-bold inline"
+        style={resolvedVerseColor ? { color: resolvedVerseColor } : undefined}
+      >
+        {rendered}
+      </span>
+    );
   }
 
   return <>{rendered}</>;

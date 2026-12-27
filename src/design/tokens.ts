@@ -536,3 +536,84 @@ export const SWATCH_BY_ID: Record<string, PastelSwatch> = Object.fromEntries(
 export function getSwatchForCard(index: number, _period?: 'morning' | 'evening'): PastelSwatch {
   return PALETTE_SWATCHES[index % PALETTE_SWATCHES.length];
 }
+
+function hexToRgbTuple(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return [0, 0, 0];
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function getRelativeLum(hex: string): number {
+  const [r, g, b] = hexToRgbTuple(hex).map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function getContrastRatio(hexA: string, hexB: string): number {
+  const l1 = Math.max(getRelativeLum(hexA), getRelativeLum(hexB));
+  const l2 = Math.min(getRelativeLum(hexA), getRelativeLum(hexB));
+  return (l1 + 0.05) / (l2 + 0.05);
+}
+
+function rgbToHslChroma(r: number, g: number, b: number): [number, number, number, number] {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const chroma = max - min;
+  const l = (max + min) / 2;
+  let h = 0;
+  let s = 0;
+  if (chroma > 0) {
+    s = l > 0.5 ? chroma / (2 - max - min) : chroma / (max + min);
+    if (max === rn) h = (gn - bn) / chroma + (gn < bn ? 6 : 0);
+    else if (max === gn) h = (bn - rn) / chroma + 2;
+    else h = (rn - gn) / chroma + 4;
+    h *= 60;
+  }
+  return [h, s * 100, l * 100, chroma * 100];
+}
+
+function hslToHex(h: number, s: number, l: number): string {
+  const sn = s / 100;
+  const ln = l / 100;
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = sn * Math.min(ln, 1 - ln);
+  const f = (n: number) =>
+    Math.round(255 * (ln - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))));
+  return `#${[f(0), f(8), f(4)].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
+ * Returns a readable darker shade sharing the exact hue of the given card background hex.
+ * Uses white only on deep/dark cards where white reads markedly stronger.
+ */
+export function getDarkerCardShade(hex: string): string {
+  const bgLum = getRelativeLum(hex);
+  const [r, g, b] = hexToRgbTuple(hex);
+  const [h, s, l, chroma] = rgbToHslChroma(r, g, b);
+
+  // Keep near-white low-chroma swatches tasteful instead of over-saturating faint hue noise
+  const targetS =
+    chroma < 3 ? 12 : chroma < 8 ? Math.min(s, 38) : Math.min(Math.max(s, 56), 86);
+  let targetL = Math.max(14, Math.min(l - 26, 46));
+  let candidate = hslToHex(h, targetS, targetL);
+
+  while (getContrastRatio(hex, candidate) < 4.7 && targetL > 10) {
+    targetL -= 2;
+    candidate = hslToHex(h, targetS, targetL);
+  }
+
+  if (bgLum < 0.25 && getContrastRatio(hex, '#FFFFFF') >= 3.2) {
+    return '#FFFFFF';
+  }
+  return candidate;
+}
+

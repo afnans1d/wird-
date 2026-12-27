@@ -194,7 +194,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
   const isActuallyActive = caps.permission === 'granted' && isNotifActive;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-14">
+    <div className="w-full max-w-3xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-14">
       {/* Header Row — cleanly aligned with shrink-0 & truncation */}
       <div className="flex items-center justify-between gap-2.5 sm:gap-3">
         <button

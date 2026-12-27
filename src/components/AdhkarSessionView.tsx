@@ -15,7 +15,7 @@ import {
   Hand,
 } from 'lucide-react';
 import { getAdhkarByPeriod, type DhikrItem } from '../data/adhkar';
-import { getSwatchForCard } from '../design/tokens';
+import { getDarkerCardShade, getSwatchForCard } from '../design/tokens';
 import type { FontSizeScale, SessionProgress } from '../lib/storage';
 import { DhikrText } from './DhikrText';
 import { RepetitionCounter } from './RepetitionCounter';
@@ -29,6 +29,7 @@ interface AdhkarSessionViewProps {
   hapticsEnabled: boolean;
   reducedMotion: boolean;
   quietModeDefault: boolean;
+  onToggleQuietMode: (next: boolean) => void;
   favorites: string[];
   onToggleFavorite: (id: string) => void;
   onFontSizeCycle: () => void;
@@ -54,6 +55,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
   hapticsEnabled,
   reducedMotion,
   quietModeDefault,
+  onToggleQuietMode,
   favorites,
   onToggleFavorite,
   onFontSizeCycle,
@@ -79,7 +81,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
   const [counts, setCounts] = useState<Record<string, number>>(initialSession?.counts || {});
   const [completedIds, setCompletedIds] = useState<string[]>(initialSession?.completedIds || []);
   const [skippedIds, setSkippedIds] = useState<string[]>(initialSession?.skippedIds || []);
-  const [quietMode, setQuietMode] = useState<boolean>(quietModeDefault);
+  const quietMode = quietModeDefault;
 
   // Direct GPU-composited swipe refs (zero React re-renders during drag)
   const cardRef = useRef<HTMLElement | null>(null);
@@ -509,11 +511,12 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
   const sessionProgressRatio = (currentIndex + 1) / items.length;
   const isSkipped = skippedIds.includes(activeItem.id);
   const accentColor = swatch.accentLight;
+  const verseColor = getDarkerCardShade(swatch.surfaceLight);
   const isWhiteInkLight = swatch.inkLight === '#FFFFFF';
   const cardPillBg = isWhiteInkLight ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.6)';
 
   return (
-    <div className="max-w-2xl mx-auto space-y-3.5 sm:space-y-4 md:space-y-5 pb-8 sm:pb-12 overflow-x-clip">
+    <div className="w-full max-w-2xl mx-auto space-y-3.5 sm:space-y-4 md:space-y-5 pb-6 sm:pb-12 overflow-x-clip">
       {/* Apple Clean Monochrome Session Bar */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
@@ -565,9 +568,10 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
 
           <button
             type="button"
-            onClick={() => setQuietMode((q) => !q)}
-            title={quietMode ? 'إظهار المعنى والمصدر' : 'وضع القراءة الهادئ'}
-            aria-label={quietMode ? 'إظهار المعنى والمصدر' : 'وضع القراءة الهادئ'}
+            onClick={() => onToggleQuietMode(!quietMode)}
+            title={quietMode ? 'إظهار معنى الذكر والفضل' : 'إخفاء معنى الذكر والفضل'}
+            aria-label={quietMode ? 'إظهار معنى الذكر والفضل' : 'إخفاء معنى الذكر والفضل'}
+            aria-pressed={quietMode}
             className="w-10 h-10 rounded-xl sm:rounded-2xl flex items-center justify-center border transition-colors cursor-pointer"
             style={{
               backgroundColor: quietMode
@@ -587,7 +591,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
               borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)',
             }}
           >
-            {quietMode ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+            {quietMode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -687,7 +691,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
             className={`font-arabic-quran font-normal ${FONT_SIZE_CLASSES[fontSize]}`}
             style={{ textWrap: 'pretty' }}
           >
-            <DhikrText text={activeItem.arabicText} accentColor={accentColor} />
+            <DhikrText text={activeItem.arabicText} accentColor={accentColor} verseColor={verseColor} />
           </p>
         </div>
 
@@ -707,37 +711,23 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
           />
         </div>
 
-        {/* Prompt when card repetitions finish */}
-        {isItemDone && (
+        {/* Finish button on final card when repetitions finish */}
+        {isItemDone && currentIndex === items.length - 1 && (
           <div
             data-no-swipe="true"
-            className="flex flex-col items-center gap-2.5 pt-1 text-center"
+            className="flex flex-col items-center pt-1 text-center"
           >
-            <div
-              className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full"
-              style={{ backgroundColor: cardPillBg, color: accentColor }}
+            <button
+              type="button"
+              onClick={() => finishSessionIfReady(counts, completedIds, skippedIds)}
+              className="min-h-[42px] px-5 py-2 rounded-2xl text-xs font-semibold cursor-pointer transition-transform active:scale-95"
+              style={{
+                backgroundColor: isWhiteInkLight ? '#FFFFFF' : swatch.inkLight,
+                color: isWhiteInkLight ? '#000000' : '#FFFFFF',
+              }}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>
-                {currentIndex === items.length - 1
-                  ? 'ما شاء الله! اسحب البطاقة لليمين لرؤية تهنئة الختام'
-                  : 'أحسنت — اسحب البطاقة لليمين للذكر التالي'}
-              </span>
-            </div>
-
-            {currentIndex === items.length - 1 && (
-              <button
-                type="button"
-                onClick={() => finishSessionIfReady(counts, completedIds, skippedIds)}
-                className="min-h-[42px] px-5 py-2 rounded-2xl text-xs font-semibold cursor-pointer transition-transform active:scale-95"
-                style={{
-                  backgroundColor: isWhiteInkLight ? '#FFFFFF' : swatch.inkLight,
-                  color: isWhiteInkLight ? '#000000' : '#FFFFFF',
-                }}
-              >
-                إتمام الورد الآن
-              </button>
-            )}
+              إتمام الورد الآن
+            </button>
           </div>
         )}
 

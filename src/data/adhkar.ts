@@ -503,7 +503,7 @@ export const VERIFIED_ADHKAR: DhikrItem[] = [
   {
     id: 'tahlil-10',
     order: 20,
-    periods: ['morning', 'evening'],
+    periods: ['evening'],
     categoryLabel: 'حصن المسلم · التهليل',
     title: 'لا إله إلا الله وحده لا شريك له (عشراً)',
     arabicText:
@@ -522,7 +522,7 @@ export const VERIFIED_ADHKAR: DhikrItem[] = [
   },
   {
     id: 'tahlil-100-morning',
-    order: 21,
+    order: 20,
     periods: ['morning'],
     categoryLabel: 'حصن المسلم · التهليل المئوي',
     title: 'لا إله إلا الله وحده لا شريك له (مائة مرة صباحاً)',
@@ -541,7 +541,7 @@ export const VERIFIED_ADHKAR: DhikrItem[] = [
   },
   {
     id: 'subhan-allahi-adad-khalqihi',
-    order: 22,
+    order: 21,
     periods: ['morning'],
     categoryLabel: 'حصن المسلم · التسبيح المضاعف',
     title: 'سبحان الله وبحمده عدد خلقه (ثلاثاً)',
@@ -560,7 +560,7 @@ export const VERIFIED_ADHKAR: DhikrItem[] = [
   },
   {
     id: 'ilman-nafian-morning',
-    order: 23,
+    order: 22,
     periods: ['morning'],
     categoryLabel: 'حصن المسلم · دعاء الصباح',
     title: 'اللهم إني أسألك علماً نافعاً',
@@ -578,7 +578,7 @@ export const VERIFIED_ADHKAR: DhikrItem[] = [
   },
   {
     id: 'audhu-bikalimat-evening',
-    order: 23,
+    order: 22,
     periods: ['evening'],
     categoryLabel: 'حصن المسلم · التحصين المسائي',
     title: 'أعوذ بكلمات الله التامات (ثلاثاً)',
@@ -597,7 +597,7 @@ export const VERIFIED_ADHKAR: DhikrItem[] = [
   },
   {
     id: 'istighfar-100',
-    order: 24,
+    order: 23,
     periods: ['morning', 'evening'],
     categoryLabel: 'حصن المسلم · الاستغفار',
     title: 'أستغفر الله وأتوب إليه (مائة مرة في اليوم)',
@@ -616,7 +616,7 @@ export const VERIFIED_ADHKAR: DhikrItem[] = [
   },
   {
     id: 'salawat-10',
-    order: 25,
+    order: 24,
     periods: ['morning', 'evening'],
     categoryLabel: 'حصن المسلم · الصلاة على النبي ﷺ',
     title: 'اللهم صل وسلم على نبينا محمد (عشراً)',

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   Heart,
   BookOpen,
@@ -112,6 +112,7 @@ export default function App() {
   const reducedMotion = prefs.reducedMotion || systemReducedMotion;
   const [showSplash, setShowSplash] = useState(true);
   const [splashFading, setSplashFading] = useState(false);
+  const mainRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const fadeDelay = reducedMotion ? 600 : 2600;
@@ -373,7 +374,7 @@ export default function App() {
       handleUpdatePrefs({ theme: 'dark' });
     }
     setRoute(nextRoute);
-    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    mainRef.current?.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
   };
 
   const handleOpenDhikrFromLibrary = (item: DhikrItem) => {
@@ -388,6 +389,7 @@ export default function App() {
       : 'evening';
     handleUpdatePrefs({ theme: targetPeriod === 'evening' ? 'dark' : 'light' });
     setRoute(targetPeriod);
+    mainRef.current?.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const todayKey = getTodayDateKey(prefs.timezone);
@@ -396,9 +398,9 @@ export default function App() {
   return (
     <ErrorBoundary>
       <WirdLoadingSplash visible={showSplash} fading={splashFading} />
-      <div className="min-h-screen flex flex-col bg-white dark:bg-black text-black dark:text-white transition-colors duration-200">
+      <div className="h-full w-full flex flex-col overflow-hidden bg-white dark:bg-black text-black dark:text-white transition-colors duration-200">
         {/* Crisp Apple Glassmorphic Top Navigation Bar */}
-        <header className="sticky top-0 z-30 border-b border-black/[0.08] dark:border-white/[0.1] backdrop-blur-xl bg-white/85 dark:bg-black/85 pt-safe">
+        <header className="shrink-0 z-30 touch-none border-b border-black/[0.08] dark:border-white/[0.1] backdrop-blur-xl bg-white/85 dark:bg-black/85 pt-safe">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 h-14 sm:h-16 md:h-[72px] flex items-center justify-center md:justify-between gap-4 sm:gap-6">
             {/* Zone 1: User's Official WIRD Logo */}
             <button
@@ -416,7 +418,6 @@ export default function App() {
                 [
                   { id: 'home', label: 'الرئيسية', activeColor: '#FF5099' },
                   { id: 'favorites', label: 'المفضلة', activeColor: '#4D6FF4' },
-                  { id: 'library', label: 'المكتبة', activeColor: '#81BC00' },
                   { id: 'notifications', label: 'التنبيهات', activeColor: '#FFAF22' },
                 ] as Array<{ id: AppRoute; label: string; activeColor: string }>
               ).map((link) => {
@@ -459,7 +460,11 @@ export default function App() {
         </header>
 
         {/* Main Apple Black & White Viewport */}
-        <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 pt-4 sm:pt-6 pb-24 md:pb-12">
+        <main
+          ref={mainRef}
+          className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden overscroll-y-none [-webkit-overflow-scrolling:touch]"
+        >
+          <div className={`w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 pt-4 sm:pt-6 min-h-full flex flex-col ${inSession ? 'pb-safe md:pb-12' : 'pb-6 md:pb-12'}`}>
           {route === 'home' && (
             <HomeView
               isDark={isDark}
@@ -522,6 +527,7 @@ export default function App() {
               hapticsEnabled={prefs.hapticsEnabled}
               reducedMotion={reducedMotion}
               quietModeDefault={prefs.quietModeDefault}
+              onToggleQuietMode={(next) => handleUpdatePrefs({ quietModeDefault: next })}
               favorites={favorites}
               onToggleFavorite={handleToggleFavorite}
               onFontSizeCycle={handleFontSizeCycle}
@@ -596,17 +602,18 @@ export default function App() {
               onBackHome={() => handleNavigate('home')}
             />
           )}
+          </div>
         </main>
 
         {/* Offline Connectivity & Ready Toast */}
         {!isOnline && (
-          <div className="fixed bottom-[4.25rem] md:bottom-5 left-3 right-3 sm:right-auto sm:left-4 z-50 flex items-center justify-center sm:justify-start gap-2 rounded-2xl bg-black text-white dark:bg-white dark:text-black px-3.5 py-2 text-[11px] sm:text-xs font-semibold shadow-lg">
+          <div className={`fixed ${inSession ? 'bottom-[calc(1rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom))]'} md:bottom-5 left-3 right-3 sm:right-auto sm:left-4 z-50 flex items-center justify-center sm:justify-start gap-2 rounded-2xl bg-black text-white dark:bg-white dark:text-black px-3.5 py-2 text-[11px] sm:text-xs font-semibold shadow-lg`}>
             <WifiOff className="w-3.5 h-3.5 shrink-0" />
             <span>وضع عدم الاتصال — الأذكار والعدادات تعمل بدون نت</span>
           </div>
         )}
         {isOnline && offlineReadyBanner && (
-          <div className="fixed bottom-[4.25rem] md:bottom-5 left-3 right-3 sm:right-auto sm:left-4 z-50 flex items-center justify-center sm:justify-start gap-2 rounded-2xl bg-[#81BC00] text-white px-3.5 py-2 text-[11px] sm:text-xs font-semibold shadow-lg">
+          <div className={`fixed ${inSession ? 'bottom-[calc(1rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom))]'} md:bottom-5 left-3 right-3 sm:right-auto sm:left-4 z-50 flex items-center justify-center sm:justify-start gap-2 rounded-2xl bg-[#81BC00] text-white px-3.5 py-2 text-[11px] sm:text-xs font-semibold shadow-lg`}>
             <span>التطبيق جاهز الآن للعمل بدون إنترنت ✓</span>
           </div>
         )}
@@ -615,7 +622,7 @@ export default function App() {
         {!inSession && (
           <nav
             aria-label="التنقل السريع"
-            className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-black/[0.08] dark:border-white/[0.1] backdrop-blur-xl bg-white/90 dark:bg-black/90 pb-safe"
+            className="md:hidden shrink-0 z-40 touch-none border-t border-black/[0.08] dark:border-white/[0.1] backdrop-blur-xl bg-white/90 dark:bg-black/90 pb-safe"
           >
             <div className="grid grid-cols-4 h-14">
               {(

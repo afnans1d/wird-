@@ -65,7 +65,7 @@ export const InstallGuideView: React.FC<InstallGuideViewProps> = ({ isDark, onBa
   const { isInstallable, isInstalled, install } = usePWAInstall();
 
   return (
-    <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-12">
+    <div className="w-full max-w-4xl mx-auto space-y-4 sm:space-y-6 pb-8 sm:pb-12">
       <div className="flex items-center justify-between gap-2.5 sm:gap-3">
         <button
           type="button"
@@ -215,7 +215,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const isOfflineReady = swReady && cachedCount > 0;
 
   return (
-    <div className="max-w-3xl mx-auto min-h-[calc(100dvh-10.5rem)] md:min-h-[calc(100dvh-9rem)] flex flex-col pb-2 sm:pb-4">
+    <div className="w-full max-w-3xl mx-auto flex-1 flex flex-col pb-2 sm:pb-4">
       <div className="space-y-4 sm:space-y-6">
       {/* Header Row */}
       <div className="flex items-center justify-between gap-2.5 sm:gap-3">
