@@ -40,10 +40,21 @@ interface AdhkarSessionViewProps {
 }
 
 const FONT_SIZE_CLASSES: Record<FontSizeScale, string> = {
-  sm: 'text-[20px] sm:text-xl md:text-2xl leading-[2.0] sm:leading-[2.1]',
-  md: 'text-[23px] sm:text-2xl md:text-[28px] leading-[2.05] sm:leading-[2.15]',
-  lg: 'text-[26px] sm:text-[28px] md:text-[32px] leading-[2.1] sm:leading-[2.2]',
-  xl: 'text-[30px] sm:text-[32px] md:text-[38px] leading-[2.15] sm:leading-[2.25]',
+  sm: 'text-[18px] sm:text-[19px] md:text-[21px] leading-[1.95] sm:leading-[2.05]',
+  md: 'text-[23px] sm:text-[25px] md:text-[27px] leading-[2.05] sm:leading-[2.15]',
+  lg: 'text-[29px] sm:text-[32px] md:text-[36px] leading-[2.15] sm:leading-[2.25]',
+};
+
+const FONT_ICON_CLASSES: Record<FontSizeScale, string> = {
+  sm: 'w-3 h-3',
+  md: 'w-4.5 h-4.5',
+  lg: 'w-6 h-6',
+};
+
+const FONT_SIZE_LABELS: Record<FontSizeScale, string> = {
+  sm: 'صغير',
+  md: 'متوسط',
+  lg: 'كبير',
 };
 
 export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
@@ -528,24 +539,9 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
             <ArrowRight className="w-4 h-4" />
             <span>الرئيسية</span>
           </button>
-
-          {currentIndex > 0 && (
-            <button
-              type="button"
-              onClick={previousCard}
-              title="العودة للبطاقة السابقة"
-              aria-label="العودة للبطاقة السابقة"
-              className="w-10 h-10 rounded-xl sm:rounded-2xl flex items-center justify-center bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          )}
         </div>
 
         <div className="text-center min-w-0">
-          <div className="text-[11px] sm:text-xs font-medium text-[#6E6E73] dark:text-[#98989D] truncate">
-            {period === 'morning' ? 'أذكار الصباح · حصن المسلم' : 'أذكار المساء · حصن المسلم'}
-          </div>
           <div className="font-numeric text-[13px] sm:text-sm font-bold text-black dark:text-white">
             {currentIndex + 1} / {items.length}
             <span className="mx-1.5 opacity-30">·</span>
@@ -559,11 +555,14 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
           <button
             type="button"
             onClick={onFontSizeCycle}
-            title="تغيير حجم الخط"
-            aria-label="تغيير حجم الخط"
-            className="w-10 h-10 rounded-xl sm:rounded-2xl flex items-center justify-center bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
+            title={`حجم الخط: ${FONT_SIZE_LABELS[fontSize]}`}
+            aria-label={`تغيير حجم الخط — الحالي ${FONT_SIZE_LABELS[fontSize]}`}
+            className="w-10 h-10 rounded-xl sm:rounded-2xl flex items-center justify-center bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] cursor-pointer transition-transform active:scale-95"
           >
-            <Type className="w-4 h-4" />
+            <Type
+              className={`${FONT_ICON_CLASSES[fontSize]} transition-all duration-200`}
+              strokeWidth={2}
+            />
           </button>
 
           <button
@@ -801,7 +800,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
           type="button"
           onClick={previousCard}
           disabled={currentIndex === 0}
-          className="min-h-[46px] px-5 py-2.5 rounded-xl sm:rounded-2xl flex items-center gap-1.5 text-[13px] sm:text-sm font-semibold bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] disabled:opacity-35 cursor-pointer disabled:cursor-default transition-opacity"
+          className="min-h-[46px] px-5 py-2.5 rounded-full flex items-center gap-1.5 text-[13px] sm:text-sm font-semibold bg-[#F5F5F7] dark:bg-[#1C1C1E] text-black dark:text-white border border-black/[0.08] dark:border-white/[0.1] disabled:opacity-35 cursor-pointer disabled:cursor-default transition-opacity"
         >
           <ChevronRight className="w-4 h-4" />
           <span>السابق</span>
@@ -810,7 +809,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
         <button
           type="button"
           onClick={advanceCard}
-          className="min-h-[46px] px-6 py-2.5 rounded-xl sm:rounded-2xl flex items-center gap-1.5 text-[13px] sm:text-sm font-semibold bg-black text-white dark:bg-white dark:text-black cursor-pointer transition-transform active:scale-95"
+          className="min-h-[46px] px-6 py-2.5 rounded-full flex items-center gap-1.5 text-[13px] sm:text-sm font-semibold bg-black text-white dark:bg-white dark:text-black cursor-pointer transition-transform active:scale-95"
         >
           <span>{currentIndex === items.length - 1 ? 'إتمام الورد' : 'التالي'}</span>
           <ChevronLeft className="w-4 h-4" />

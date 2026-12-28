@@ -1,5 +1,5 @@
 export type ThemeMode = 'light' | 'dark' | 'system';
-export type FontSizeScale = 'sm' | 'md' | 'lg' | 'xl';
+export type FontSizeScale = 'sm' | 'md' | 'lg';
 
 export interface UserPreferencesState {
   theme: ThemeMode;
@@ -105,7 +105,12 @@ export function loadPreferences(): UserPreferencesState {
   try {
     const raw = localStorage.getItem(KEYS.PREFS);
     if (!raw) return defaults;
-    return { ...defaults, ...(JSON.parse(raw) as Partial<UserPreferencesState>) };
+    const merged = { ...defaults, ...(JSON.parse(raw) as Partial<UserPreferencesState>) };
+    const safeFontSize: FontSizeScale =
+      merged.fontSize === 'sm' || merged.fontSize === 'md' || merged.fontSize === 'lg'
+        ? merged.fontSize
+        : 'lg';
+    return { ...merged, fontSize: safeFontSize };
   } catch {
     return defaults;
   }

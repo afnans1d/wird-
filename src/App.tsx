@@ -279,7 +279,7 @@ export default function App() {
   );
 
   const handleFontSizeCycle = () => {
-    const order: FontSizeScale[] = ['sm', 'md', 'lg', 'xl'];
+    const order: FontSizeScale[] = ['sm', 'md', 'lg'];
     const idx = order.indexOf(prefs.fontSize);
     handleUpdatePrefs({ fontSize: order[(idx + 1) % order.length] });
   };

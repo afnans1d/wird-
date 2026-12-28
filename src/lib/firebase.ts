@@ -233,7 +233,7 @@ function sanitizePrefsForFirestore(prefs: UserPreferencesState) {
   return {
     theme: prefs.theme === 'dark' || prefs.theme === 'system' ? prefs.theme : 'light',
     fontSize:
-      prefs.fontSize === 'sm' || prefs.fontSize === 'md' || prefs.fontSize === 'xl'
+      prefs.fontSize === 'sm' || prefs.fontSize === 'md'
         ? prefs.fontSize
         : 'lg',
     hapticsEnabled: Boolean(prefs.hapticsEnabled),
@@ -260,7 +260,7 @@ export async function fetchCloudPreferences(
     const d = snap.data();
     return {
       theme: d.theme,
-      fontSize: d.fontSize,
+      fontSize: d.fontSize === 'sm' || d.fontSize === 'md' ? d.fontSize : 'lg',
       hapticsEnabled: d.hapticsEnabled,
       reducedMotion: d.reducedMotion,
       quietModeDefault: d.quietModeDefault,

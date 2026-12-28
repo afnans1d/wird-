@@ -291,13 +291,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-1 p-1 rounded-xl sm:rounded-2xl bg-white dark:bg-black border border-black/[0.06] dark:border-white/[0.1] w-full sm:w-auto shrink-0">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl sm:rounded-2xl bg-white dark:bg-black border border-black/[0.06] dark:border-white/[0.1] w-full sm:w-auto shrink-0">
             {(
               [
                 { id: 'sm', label: 'صغير' },
                 { id: 'md', label: 'متوسط' },
                 { id: 'lg', label: 'كبير' },
-                { id: 'xl', label: 'عريض' },
               ] as Array<{ id: FontSizeScale; label: string }>
             ).map((sz) => (
               <button
