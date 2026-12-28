@@ -6,8 +6,8 @@ export const WIRD_ASSETS = {
   logoLight: '/assets/aistudio/Bold_WIRD_and_____Logo_f0f44247.webp',
   logoDark: '/assets/aistudio/WIRD_Bubble_Lettering_Logo_11a87a7e.webp',
   splashIcon: '/pwa-512x512.png',
-  morningWindow: '/assets/aistudio/morning_watercolor_fast.webp',
-  eveningWindow: '/assets/aistudio/evening_watercolor_fast.webp',
+  morningWindow: '/assets/aistudio/Watercolor_Sunlit_Meadow_60f19dd1.png',
+  eveningWindow: '/assets/aistudio/Moonlit_Meadow_with_Charcoal_Border_45d34aa6.png',
 };
 
 export const WirdLogoMark: React.FC<{ className?: string }> = ({ className = 'h-12 w-auto' }) => (
@@ -85,12 +85,12 @@ export const MorningIllustration: React.FC<{ className?: string }> = ({ classNam
   <img
     src={WIRD_ASSETS.morningWindow}
     alt="نافذة الصباح"
-    width={800}
-    height={740}
+    width={1306}
+    height={1204}
     loading="eager"
     decoding="sync"
     referrerPolicy="no-referrer"
-    className={`w-full h-auto max-h-64 md:max-h-72 object-contain mx-auto select-none rounded-[22px] ${className}`}
+    className={`w-full h-auto max-h-64 md:max-h-72 object-contain mx-auto select-none rounded-[22px] sm:rounded-3xl ${className}`}
   />
 );
 
@@ -98,12 +98,12 @@ export const EveningIllustration: React.FC<{ className?: string }> = ({ classNam
   <img
     src={WIRD_ASSETS.eveningWindow}
     alt="نافذة المساء"
-    width={800}
-    height={740}
+    width={1282}
+    height={1227}
     loading="eager"
     decoding="sync"
     referrerPolicy="no-referrer"
-    className={`w-full h-auto max-h-64 md:max-h-72 object-contain mx-auto select-none rounded-[22px] ${className}`}
+    className={`w-full h-auto max-h-64 md:max-h-72 object-contain mx-auto select-none rounded-[22px] sm:rounded-3xl ${className}`}
   />
 );
 
@@ -114,18 +114,18 @@ export const DayNightWindowArtwork: React.FC<{
   const isMorning = activePeriod === 'morning';
 
   return (
-    <div className="relative w-full aspect-[40/37] max-h-[290px] sm:max-h-[300px] md:max-h-80 mx-auto overflow-hidden rounded-[18px] sm:rounded-[22px]">
+    <div className="relative w-full aspect-[40/37] max-h-[290px] sm:max-h-[300px] md:max-h-80 mx-auto overflow-hidden rounded-[22px] sm:rounded-3xl">
       <img
         src={WIRD_ASSETS.morningWindow}
         alt="نافذة الصباح"
-        width={800}
-        height={740}
+        width={1306}
+        height={1204}
         loading="eager"
         decoding="sync"
         fetchPriority="high"
         referrerPolicy="no-referrer"
         aria-hidden={!isMorning}
-        className={`absolute inset-0 w-full h-full object-contain select-none ${
+        className={`absolute inset-0 w-full h-full object-contain rounded-[22px] sm:rounded-3xl select-none ${
           reducedMotion
             ? ''
             : 'transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]'
@@ -134,14 +134,14 @@ export const DayNightWindowArtwork: React.FC<{
       <img
         src={WIRD_ASSETS.eveningWindow}
         alt="نافذة المساء"
-        width={800}
-        height={740}
+        width={1282}
+        height={1227}
         loading="eager"
         decoding="sync"
         fetchPriority="high"
         referrerPolicy="no-referrer"
         aria-hidden={isMorning}
-        className={`absolute inset-0 w-full h-full object-contain select-none ${
+        className={`absolute inset-0 w-full h-full object-contain rounded-[22px] sm:rounded-3xl select-none ${
           reducedMotion
             ? ''
             : 'transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]'

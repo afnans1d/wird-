@@ -61,6 +61,8 @@ export default defineConfig(() => {
             'wird-logo-cropped.png',
             'assets/*.{js,css}',
             'assets/aistudio/*.webp',
+            'assets/aistudio/Watercolor_Sunlit_Meadow_60f19dd1.png',
+            'assets/aistudio/Moonlit_Meadow_with_Charcoal_Border_45d34aa6.png',
             'fonts/thmanyah/*.woff2',
           ],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,

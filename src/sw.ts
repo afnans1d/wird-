@@ -11,7 +11,7 @@ declare const self: ServiceWorkerGlobalScope & {
 };
 
 const SHELL_CACHE = 'wird-offline-shell-v2';
-const IMAGES_CACHE = 'wird-images-v3';
+const IMAGES_CACHE = 'wird-images-v4';
 const FONTS_CACHE = 'wird-fonts-v2';
 const CODE_CACHE = 'wird-code-v2';
 const PAGES_CACHE = 'wird-pages-v2';
@@ -43,8 +43,8 @@ const OFFLINE_IMAGE_URLS = [
   '/assets/aistudio/Bold_WIRD_and_____Logo_f0f44247.webp',
   '/assets/aistudio/WIRD_Bubble_Lettering_Logo_11a87a7e.webp',
   '/assets/aistudio/WIRD______Pastel_Logo_4d410fb2.webp',
-  '/assets/aistudio/morning_watercolor_fast.webp',
-  '/assets/aistudio/evening_watercolor_fast.webp',
+  '/assets/aistudio/Watercolor_Sunlit_Meadow_60f19dd1.png',
+  '/assets/aistudio/Moonlit_Meadow_with_Charcoal_Border_45d34aa6.png',
 ];
 
 const OFFLINE_FONT_URLS = [
