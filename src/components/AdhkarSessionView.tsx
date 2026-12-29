@@ -99,6 +99,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
   const enterDirectionRef = useRef<'right' | 'left' | null>(null);
   const isTransitioningRef = useRef<boolean>(false);
   const timerRef = useRef<number | null>(null);
+  const autoCompleteTimerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
 
   const gestureRef = useRef<{
@@ -119,15 +120,24 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
     axis: null,
   });
 
+  const clearAutoCompleteTimer = useCallback(() => {
+    if (autoCompleteTimerRef.current !== null) {
+      window.clearTimeout(autoCompleteTimerRef.current);
+      autoCompleteTimerRef.current = null;
+    }
+  }, []);
+
   useEffect(() => {
     return () => {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (autoCompleteTimerRef.current !== null) window.clearTimeout(autoCompleteTimerRef.current);
       if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
     };
   }, []);
 
   // Smoothly animate newly mounted single card into place on index change
   useEffect(() => {
+    clearAutoCompleteTimer();
     const el = cardRef.current;
     if (!el) return;
 
@@ -236,6 +246,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
       timerRef.current = window.setTimeout(() => {
         timerRef.current = null;
         enterDirectionRef.current = dir;
+        isTransitioningRef.current = false;
         action();
       }, 155);
     },
@@ -243,6 +254,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
   );
 
   const advanceCard = useCallback(() => {
+    clearAutoCompleteTimer();
     triggerHaptic(8);
     if (currentIndex < items.length - 1) {
       const nextIdx = currentIndex + 1;
@@ -257,6 +269,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
     }
   }, [
     animateAndSwitch,
+    clearAutoCompleteTimer,
     completedIds,
     counts,
     currentIndex,
@@ -269,16 +282,18 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
 
   const previousCard = useCallback(() => {
     if (currentIndex <= 0) return;
+    clearAutoCompleteTimer();
     triggerHaptic(8);
     const prevIdx = currentIndex - 1;
     animateAndSwitch('left', () => {
       setCurrentIndex(prevIdx);
       persist(prevIdx, counts, completedIds, skippedIds, false);
     });
-  }, [animateAndSwitch, completedIds, counts, currentIndex, persist, skippedIds, triggerHaptic]);
+  }, [animateAndSwitch, clearAutoCompleteTimer, completedIds, counts, currentIndex, persist, skippedIds, triggerHaptic]);
 
   const handleSetCount = useCallback(
     (newVal: number) => {
+      clearAutoCompleteTimer();
       const clamped = Math.max(0, Math.min(activeItem.targetCount, newVal));
       const nextCounts = { ...counts, [activeItem.id]: clamped };
 
@@ -301,19 +316,21 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
       setCompletedIds(nextCompleted);
       setSkippedIds(nextSkipped);
 
+      const isLastCard = currentIndex === items.length - 1;
       const allHandled = items.every(
         (item) => nextCompleted.includes(item.id) || nextSkipped.includes(item.id)
       );
+      const justFinishedItem = activeCount < activeItem.targetCount && clamped >= activeItem.targetCount;
+      const sessionAlreadyDone = Boolean(initialSession?.isCompleted);
 
-      if (clamped >= activeItem.targetCount && allHandled && nextCompleted.length > 0) {
+      if (isLastCard && !sessionAlreadyDone && justFinishedItem && allHandled && nextCompleted.length > 0) {
         persist(currentIndex, nextCounts, nextCompleted, nextSkipped, true);
-        if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-        timerRef.current = window.setTimeout(
+        autoCompleteTimerRef.current = window.setTimeout(
           () => {
-            timerRef.current = null;
+            autoCompleteTimerRef.current = null;
             finishSessionIfReady(nextCounts, nextCompleted, nextSkipped);
           },
-          reducedMotion ? 100 : 380
+          reducedMotion ? 120 : 400
         );
       } else {
         persist(currentIndex, nextCounts, nextCompleted, nextSkipped, false);
@@ -323,10 +340,12 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
       activeCount,
       activeItem.id,
       activeItem.targetCount,
+      clearAutoCompleteTimer,
       completedIds,
       counts,
       currentIndex,
       finishSessionIfReady,
+      initialSession?.isCompleted,
       items,
       persist,
       reducedMotion,
@@ -351,6 +370,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
   }, [activeCount, handleSetCount, triggerHaptic]);
 
   const handleSkip = useCallback(() => {
+    clearAutoCompleteTimer();
     const nextCompleted = completedIds.filter((id) => id !== activeItem.id);
     const nextSkipped = skippedIds.includes(activeItem.id)
       ? skippedIds
@@ -383,6 +403,7 @@ export const AdhkarSessionView: React.FC<AdhkarSessionViewProps> = ({
   }, [
     activeItem.id,
     animateAndSwitch,
+    clearAutoCompleteTimer,
     completedIds,
     counts,
     currentIndex,

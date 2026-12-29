@@ -2,7 +2,6 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   Heart,
   Settings,
-  WifiOff,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { registerSW } from 'virtual:pwa-register';
@@ -38,7 +37,7 @@ import {
   checkAndFireLocalDueReminder,
   syncSessionCompletionToWorker,
 } from './lib/push';
-import { collectLoadedSameOriginUrls, usePWAInstall, useOnlineStatus } from './hooks/usePWAInstall';
+import { collectLoadedSameOriginUrls, usePWAInstall } from './hooks/usePWAInstall';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { WirdLogoMark, WirdNavLogoIcon, WirdLoadingSplash } from './components/Illustrations';
 import { HomeView, type AppRoute } from './components/HomeView';
@@ -91,8 +90,6 @@ export default function App() {
   } | null>(null);
 
   const { isInstalled } = usePWAInstall();
-  const isOnline = useOnlineStatus();
-  const [offlineReadyBanner, setOfflineReadyBanner] = useState(false);
 
   const [systemPrefersDark, setSystemPrefersDark] = useState(() =>
     typeof window !== 'undefined'
@@ -132,11 +129,9 @@ export default function App() {
         }
       },
       onNeedRefresh() {
-        updateSW(true);
-      },
-      onOfflineReady() {
-        setOfflineReadyBanner(true);
-        setTimeout(() => setOfflineReadyBanner(false), 5000);
+        if (navigator.onLine) {
+          updateSW(true);
+        }
       },
     });
 
@@ -219,10 +214,12 @@ export default function App() {
   }, [isDark]);
 
   useEffect(() => {
-    testConnection();
+    if (navigator.onLine) {
+      testConnection().catch(() => {});
+    }
     const unsub = subscribeToAuth(async (nextUser) => {
       setUser(nextUser);
-      if (nextUser) {
+      if (nextUser && navigator.onLine) {
         try {
           const [cloudFavs, cloudPrefs] = await Promise.all([
             fetchCloudFavorites(nextUser.uid),
@@ -255,7 +252,7 @@ export default function App() {
       setPrefs((prev) => {
         const next = { ...prev, ...patch };
         savePreferences(next);
-        if (user) {
+        if (user && navigator.onLine) {
           syncPreferencesToCloud(user.uid, next).catch(() => {});
         }
         return next;
@@ -290,7 +287,7 @@ export default function App() {
         const exists = prev.includes(dhikrId);
         const next = exists ? prev.filter((id) => id !== dhikrId) : [...prev, dhikrId];
         saveFavorites(next);
-        if (user) {
+        if (user && navigator.onLine) {
           syncFavoriteToCloud(user.uid, dhikrId, !exists).catch(() => {});
         }
         return next;
@@ -313,13 +310,15 @@ export default function App() {
     (session: SessionProgress) => {
       saveSessionProgress(session);
       setSessions((prev) => ({ ...prev, [session.period]: session }));
-      if (user) {
+      if (user && navigator.onLine) {
         if (cloudSyncTimerRef.current !== null) {
           window.clearTimeout(cloudSyncTimerRef.current);
         }
         cloudSyncTimerRef.current = window.setTimeout(() => {
           cloudSyncTimerRef.current = null;
-          syncSessionToCloud(user.uid, session).catch(() => {});
+          if (navigator.onLine) {
+            syncSessionToCloud(user.uid, session).catch(() => {});
+          }
         }, 1200);
       }
     },
@@ -343,15 +342,17 @@ export default function App() {
       const nextHistory = appendHistoryRecord(record);
       setHistory(nextHistory);
 
-      if (user) {
+      if (user && navigator.onLine) {
         syncSessionToCloud(user.uid, session).catch(() => {});
       }
-      syncSessionCompletionToWorker(
-        deviceId,
-        session.period,
-        session.dateKey,
-        session.isCompleted
-      ).catch(() => {});
+      if (navigator.onLine) {
+        syncSessionCompletionToWorker(
+          deviceId,
+          session.period,
+          session.dateKey,
+          session.isCompleted
+        ).catch(() => {});
+      }
 
       setCompletedSummary({
         period: session.period,
@@ -592,19 +593,6 @@ export default function App() {
           )}
           </div>
         </main>
-
-        {/* Offline Connectivity & Ready Toast */}
-        {!isOnline && (
-          <div className={`fixed ${inSession ? 'bottom-[calc(1rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom))]'} md:bottom-5 left-3 right-3 sm:right-auto sm:left-4 z-50 flex items-center justify-center sm:justify-start gap-2 rounded-2xl bg-black text-white dark:bg-white dark:text-black px-3.5 py-2 text-[11px] sm:text-xs font-semibold shadow-lg`}>
-            <WifiOff className="w-3.5 h-3.5 shrink-0" />
-            <span>وضع عدم الاتصال — الأذكار والعدادات تعمل بدون نت</span>
-          </div>
-        )}
-        {isOnline && offlineReadyBanner && (
-          <div className={`fixed ${inSession ? 'bottom-[calc(1rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(4.25rem+env(safe-area-inset-bottom))]'} md:bottom-5 left-3 right-3 sm:right-auto sm:left-4 z-50 flex items-center justify-center sm:justify-start gap-2 rounded-2xl bg-[#81BC00] text-white px-3.5 py-2 text-[11px] sm:text-xs font-semibold shadow-lg`}>
-            <span>التطبيق جاهز الآن للعمل بدون إنترنت ✓</span>
-          </div>
-        )}
 
         {/* Mobile Bottom Tab Bar */}
         {!inSession && (
