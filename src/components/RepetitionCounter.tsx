@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Check, RotateCcw } from 'lucide-react';
 import type { PastelSwatch } from '../design/tokens';
@@ -29,6 +29,7 @@ function getContrastOnColor(hex: string): string {
 }
 
 interface CounterTapSurfaceProps {
+  useIosSwitch: boolean;
   disabled: boolean;
   reducedMotion: boolean;
   ariaLabel: string;
@@ -39,6 +40,7 @@ interface CounterTapSurfaceProps {
 }
 
 const CounterTapSurface: React.FC<CounterTapSurfaceProps> = ({
+  useIosSwitch,
   disabled,
   reducedMotion,
   ariaLabel,
@@ -46,29 +48,94 @@ const CounterTapSurface: React.FC<CounterTapSurfaceProps> = ({
   style,
   onActivate,
   children,
-}) => (
-  <motion.button
-    type="button"
-    onClick={onActivate}
-    disabled={disabled}
-    whileTap={reducedMotion || disabled ? undefined : { scale: 0.96 }}
-    aria-label={ariaLabel}
-    className={`select-none touch-manipulation ${className}`}
-    style={style}
-  >
-    {children}
-  </motion.button>
-);
+}) => {
+  const switchId = useId();
+  const switchInputRef = useRef<HTMLInputElement | null>(null);
+  const firedRef = useRef(false);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    firedRef.current = false;
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [useIosSwitch, disabled]);
+
+  if (useIosSwitch && !disabled) {
+    return (
+      <label
+        htmlFor={switchId}
+        role="button"
+        tabIndex={0}
+        aria-label={ariaLabel}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            switchInputRef.current?.click();
+          }
+        }}
+        className={`relative select-none touch-manipulation ${className} ${
+          reducedMotion ? '' : 'active:scale-[0.96] transition-transform duration-100'
+        }`}
+        style={style}
+      >
+        {children}
+        <input
+          ref={(el) => {
+            switchInputRef.current = el;
+            if (el) {
+              el.setAttribute('switch', '');
+            }
+          }}
+          id={switchId}
+          type="checkbox"
+          defaultChecked={false}
+          tabIndex={-1}
+          aria-hidden="true"
+          onChange={() => {
+            if (firedRef.current) return;
+            firedRef.current = true;
+            // Let iOS commit the native switch haptic before React swaps this element out
+            rafRef.current = window.requestAnimationFrame(() => {
+              rafRef.current = null;
+              onActivate();
+            });
+          }}
+          className="appearance-auto absolute inset-0 w-full h-full opacity-[0.001] z-10 cursor-pointer m-0 touch-manipulation"
+        />
+      </label>
+    );
+  }
+
+  return (
+    <motion.button
+      type="button"
+      onClick={onActivate}
+      disabled={disabled}
+      whileTap={reducedMotion || disabled ? undefined : { scale: 0.96 }}
+      aria-label={ariaLabel}
+      className={`select-none touch-manipulation ${className}`}
+      style={style}
+    >
+      {children}
+    </motion.button>
+  );
+};
 
 export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
   current,
   target,
   swatch,
+  hapticsEnabled = true,
   reducedMotion,
   onIncrement,
   onUndo,
 }) => {
   const isCompleted = current >= target;
+  const isFinalTap = hapticsEnabled && !isCompleted && current === target - 1;
   const accent = swatch.accentLight;
   const contrastOnAccent = getContrastOnColor(accent);
   const cardInk = swatch.inkLight;
@@ -91,6 +158,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
     if (target === 1) {
       return (
         <CounterTapSurface
+          useIosSwitch={isFinalTap}
           disabled={isCompleted}
           reducedMotion={reducedMotion}
           onActivate={onIncrement}
@@ -122,6 +190,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
     if (target === 3 || target === 4) {
       return (
         <CounterTapSurface
+          useIosSwitch={isFinalTap}
           disabled={isCompleted}
           reducedMotion={reducedMotion}
           onActivate={onIncrement}
@@ -200,6 +269,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
 
       return (
         <CounterTapSurface
+          useIosSwitch={isFinalTap}
           disabled={isCompleted}
           reducedMotion={reducedMotion}
           onActivate={onIncrement}
@@ -264,6 +334,7 @@ export const RepetitionCounter: React.FC<RepetitionCounterProps> = ({
 
     return (
       <CounterTapSurface
+        useIosSwitch={isFinalTap}
         disabled={isCompleted}
         reducedMotion={reducedMotion}
         onActivate={onIncrement}
